@@ -110,7 +110,7 @@
     <string name="about_version_format">App version: %1$s</string>
     <string name="about_designer">Designed by engineer: Mohammed Mokhtar Faiq</string>
     <string name="about_year">Release year: 2026</string>
-    <string name="about_last_update">Last update: November - 2026</string>
+    <string name="about_last_update">Last update: January - 2027</string>
     <string name="about_quote">"In a world full of noise, make your impact in silence..\nFor the rain that grows crops makes no thunder"</string>
     <string name="follow_us">Follow us</string>
     <string name="cd_app_icon">App icon</string>
@@ -187,7 +187,7 @@
     <string name="share_text">Get Borsat Dinari to follow dollar and currency prices in Iraq\nhttps://t.me/BorsatDinari</string>
     <string name="language_changed_hint">Choose a language</string>
     <string name="about_updates_title">Latest updates</string>
-    <string name="about_updates_text">•  Added 7 new world currencies\n•  Added 10 cryptocurrencies\n•  Added 10 metals\n•  New pages: news, guide, terms of use, help &amp; support, contact channels\n•  Completely redesigned app interface\n•  You can now share the app with your friends\n•  Added Halabja governorate</string>
+    <string name="about_updates_text">•  General improvements and minor bug fixes</string>
     <string name="guide_home_title">Home page and favorites</string>
     <string name="guide_home_text">•  Home shows up to 10 favorite markets of your choice; the default is 8 varied markets.\n•  Drag the three-line handle next to any row to change the order.\n•  The order is saved and stays until you change it.\n•  From the Global or Local market, tap the star next to any item to bring it to Home.\n•  Tap any row to open its price history and choose the period: a day, a week, a month, two months or a custom range from the calendar.\n•  You can export the price history and share it with anyone.\n•  Pull down on any page to refresh the prices, and swipe right or left to move between pages.</string>
     <string name="guide_widget_title">Widgets and their types</string>

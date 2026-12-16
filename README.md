@@ -7,7 +7,7 @@
 <p align="center"><b>Live Iraqi dinar exchange rates, world currencies, crypto, metals and market news — free, ad-free, open source.</b></p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.1.8-blue" />
+  <img alt="version" src="https://img.shields.io/badge/version-1.1.9-blue" />
   <img alt="platform" src="https://img.shields.io/badge/platform-Android-green" />
   <img alt="language" src="https://img.shields.io/badge/Kotlin-100%25-purple" />
   <img alt="license" src="https://img.shields.io/badge/license-open%20source-lightgrey" />
@@ -47,6 +47,10 @@ Borsat Dinari shows the price of the US dollar and other currencies against the 
 - Bottom-bar tab underline fixed so the blue line under the selected tab is visible.
 - App guide updated to cover all of the above.
 
+## What's new in 1.1.9
+
+- General improvements and minor bug fixes.
+
 ## What's new in 1.1.8
 
 ### Interface
@@ -57,7 +61,7 @@ Borsat Dinari shows the price of the US dollar and other currencies against the 
 - **Halabja governorate added.** Halabja (حلبجة; the Persian-letter spelling حلبچة is accepted too in the channel's posts) appears on the Local page right after Anbar with the Kurdistan flag, and in the calculator and calculator widget lists. It can be favorited like any other city.
 
 ### Release
-- Version **1.1.8** (versionCode 20).
+- Version **1.1.9** (versionCode 21).
 
 ## What's new in 1.1.7
 
@@ -105,7 +109,7 @@ Add a widget from your home screen to see up to 3 favorite markets with automati
 ```
 
 - Package: `com.mohammed.currencyapp` · Application ID: `com.mokhtar.com`
-- Version: **1.1.8** (versionCode 20)
+- Version: **1.1.9** (versionCode 21)
 - Release signing uses APK Signature Scheme v3.
 - Data source: the public Telegram channel [`t.me/s/BorsatDinari`](https://t.me/s/BorsatDinari), scraped on-device.
 
@@ -126,7 +130,7 @@ For details about how Borsat Dinari handles information and protects your privac
 
 ## App info
 
-- **Version:** 1.1.8
+- **Version:** 1.1.9
 - **Designed by:** Eng. Mohammed Mokhtar Faiq
 - **Release year:** 2026
 - **Last update:** November 2026
@@ -157,7 +161,7 @@ For details about how Borsat Dinari handles information and protects your privac
 | Store | Link |
 |---|---|
 | APKPure | [com.mokhtar.com](https://apkpure.com/dp/com.mokhtar.com) |
-| GitHub Release | [Download APK v1.1.8](https://github.com/techmohammed/Borsat-Dinari/releases/download/v1.1.8/Borsat-Dinari-v1.1.8-release.apk) · [Release notes](https://github.com/techmohammed/Borsat-Dinari/releases/tag/v1.1.8) |
+| GitHub Release | [Download APK v1.1.9](https://github.com/techmohammed/Borsat-Dinari/releases/download/v1.1.9/Borsat-Dinari-v1.1.9-release.apk) · [Release notes](https://github.com/techmohammed/Borsat-Dinari/releases/tag/v1.1.9) |
 | F-Droid | Coming soon |
 | Google Play Store | Coming soon |
 | Aptoide | Coming soon |

@@ -110,7 +110,7 @@
     <string name="about_version_format">Uygulama sürümü: %1$s</string>
     <string name="about_designer">Tasarım mühendisi: Mohammed Mokhtar Faiq</string>
     <string name="about_year">Yayın yılı: 2026</string>
-    <string name="about_last_update">Son güncelleme: Kasım - 2026</string>
+    <string name="about_last_update">Son güncelleme: Ocak - 2027</string>
     <string name="about_quote">"Gürültüyle dolu bir dünyada, izini sessizce bırak..\nEkinleri büyüten yağmur gürültü yapmaz"</string>
     <string name="follow_us">Bizi takip edin</string>
     <string name="cd_app_icon">Uygulama simgesi</string>
@@ -187,7 +187,7 @@
     <string name="share_text">Irak\'taki dolar ve döviz fiyatlarını takip etmek için Borsat Dinari\'yi indir\nhttps://t.me/BorsatDinari</string>
     <string name="language_changed_hint">Dil seçin</string>
     <string name="about_updates_title">Son güncellemeler</string>
-    <string name="about_updates_text">•  7 yeni dünya para birimi eklendi\n•  10 kripto para eklendi\n•  10 metal eklendi\n•  Yeni sayfalar: haberler, rehber, kullanım koşulları, yardım ve destek, iletişim kanalları\n•  Uygulama arayüzü baştan yenilendi\n•  Uygulamayı arkadaşlarınızla paylaşabilirsiniz\n•  Halepçe ili eklendi</string>
+    <string name="about_updates_text">•  Genel iyileştirmeler ve küçük hata düzeltmeleri</string>
     <string name="guide_home_title">Ana sayfa ve favoriler</string>
     <string name="guide_home_text">•  Ana sayfa, seçtiğiniz en fazla 10 favori piyasayı gösterir; varsayılan 8 çeşitli piyasadır.\n•  Sırayı değiştirmek için herhangi bir satırın yanındaki üç çizgili tutamacı sürükleyin.\n•  Sıralama kaydedilir ve siz değiştirene kadar sabit kalır.\n•  Dünya veya Yerel piyasada bir öğenin yanındaki yıldıza dokunarak onu ana sayfaya taşıyın.\n•  Fiyat geçmişini açmak için bir satıra dokunun ve dönemi seçin: bir gün, bir hafta, bir ay, iki ay veya takvimden belirli bir aralık.\n•  Fiyat geçmişini dışa aktarıp herkesle paylaşabilirsiniz.\n•  Fiyatları yenilemek için sayfayı aşağı çekin; sayfalar arasında geçmek için sağa veya sola kaydırın.</string>
     <string name="guide_widget_title">Widget\'lar ve türleri</string>

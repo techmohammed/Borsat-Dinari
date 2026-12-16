@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var D=window.I18N_APP,IC=window.ICONS,VER='1.1.8';
+var D=window.I18N_APP,IC=window.ICONS,VER='1.1.9';
 var OLDDATA='https://techmohammed.github.io/Borsat-Dinari/data/',LOCALDATA=/\/web\/(index\.html)?$/.test(location.pathname)?'../data/':'data/',BASES=LOCALDATA==='../data/'?[LOCALDATA]:[LOCALDATA,OLDDATA];
 function dfetch(path){var i=0;function next(){var b=BASES[i++];if(!b)return Promise.reject(0);return fetch(b+path,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return next()})}return next()}
 var $=function(s,r){return (r||document).querySelector(s)};
