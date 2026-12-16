@@ -36,7 +36,8 @@ jobs:
           fi
           git clone --depth 1 "https://x-access-token:${WEB_SITE_TOKEN}@github.com/${TARGET_REPO}.git" site
           # data/ يحدّثه البوت و README.md خاص بالريبو الجديد: لا نمسهما
-          rsync -a --delete \
+          # --checksum يمنع تخطي الملفات التي تغيّر محتواها وبقي حجمها كما هو
+          rsync -a --checksum --delete \
             --exclude '.git/' \
             --exclude 'data/' \
             --exclude 'README.md' \
