@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layoutDirection="ltr"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- الهيدر: اسم البورصة/المدينة بالوسط، زر الرجوع يسار، زر التقويم يمين -->
+    <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layoutDirection="ltr"
+        android:background="@color/headerBlue"
+        android:elevation="0dp"
+        app:contentInsetEnd="0dp"
+        app:contentInsetStart="0dp"
+        app:contentInsetLeft="0dp"
+        app:contentInsetRight="0dp"
+        app:contentInsetStartWithNavigation="0dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="left"
+                android:adjustViewBounds="true"
+                android:background="?attr/selectableItemBackground"
+                android:contentDescription="@string/cd_back"
+                android:scaleType="fitStart"
+                android:src="@drawable/header_bg_image" />
+
+
+        <com.mohammed.currencyapp.WaveTextView
+            android:id="@+id/tvItemName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right|center_vertical"
+            android:layout_marginRight="16dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/cairo_bold"
+            android:maxLines="1"
+            android:maxWidth="190dp"
+            android:textColor="@color/white"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            tools:text="بغداد" />
+
+
+
+        </FrameLayout>
+    </androidx.appcompat.widget.Toolbar>
+
+    <!-- الوضع الأفقي: المخطط (مع أزرار الفترة) بالنصف الأيسر، والسجل بالنصف الأيمن (سكرول مخفي) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:layoutDirection="ltr"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+    <!-- أزرار الفترة: يوم / أسبوع / شهر / شهرين (يوم بأقصى اليمين) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnSharePdf"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_tabs_container"
+            android:contentDescription="@string/cd_share_history_pdf"
+            android:padding="12dp"
+            android:src="@drawable/ic_share_pdf"
+            app:tint="@color/textPrimary" />
+
+        <ImageButton
+            android:id="@+id/btnPickRange"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_tabs_container"
+            android:contentDescription="@string/cd_pick_range"
+            android:padding="12dp"
+            android:src="@drawable/ic_calendar_31"
+            app:tint="@color/textPrimary" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="46dp"
+        android:background="@drawable/bg_tabs_container"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        android:weightSum="4">
+
+        <TextView
+            android:id="@+id/tab60"
+            style="@style/HistoryTab"
+            android:text="@string/tab_2months" />
+
+        <TextView
+            android:id="@+id/tab30"
+            style="@style/HistoryTab"
+            android:text="@string/tab_month" />
+
+        <TextView
+            android:id="@+id/tab7"
+            style="@style/HistoryTab"
+            android:text="@string/tab_week" />
+
+        <TextView
+            android:id="@+id/tabDay"
+            style="@style/HistoryTab"
+            android:text="@string/tab_day" />
+
+    </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/chartContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:paddingBottom="8dp">
+
+        <com.mohammed.currencyapp.HistoryChartView
+            android:id="@+id/historyChart"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </FrameLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+    <TextView
+        android:id="@+id/tvEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:fontFamily="@font/cairo_regular"
+        android:gravity="center"
+        android:text="@string/no_data"
+        android:textColor="@color/textSecondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:id="@+id/recyclerHistory"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
+
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

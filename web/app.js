@@ -264,7 +264,7 @@ function drawChart(it,ents,before){
   var d0=sod(H.from),dN=sod(nowE);if(before&&!m[d0]){m[d0]=[before.price];ord.push(d0)}if(lastP!=null&&!m[dN]&&dN>=d0){m[dN]=[lastP];ord.push(dN)}pts=ord.sort(function(a,b){return a-b}).map(function(d){return [d,m[d].reduce(function(a,b){return a+b},0)/m[d].length]});aF=sod(H.from);aT=sod(Math.max(Math.min(H.to,now),H.from))}
  else{pts=raw;aF=H.from;aT=Math.max(Math.min(H.to,now),raw.length?raw[raw.length-1][0]:H.to)}
  if(aT<=aF)aT=aF+1;
- var W=box.clientWidth||360,Hh=250;
+ var W=box.clientWidth||360,Hh=(isLand()&&box.clientHeight>120)?Math.floor(box.clientHeight):250;
  if(pts.length<1){box.innerHTML='<div class="hint" style="padding-top:100px;font-size:calc(13px*var(--fs))">'+esc(t('chart_no_data'))+'</div>';box.style.height=Hh+'px';return}
  var pr=pts.map(function(p){return p[1]}),sc=niceScale(Math.min.apply(0,pr),Math.max.apply(0,pr)),rng=(sc.max-sc.min)||1;
  var cl=58,cr=W-22,ct=14,cb2=Hh-34,cw=Math.max(1,cr-cl),ch=Math.max(1,cb2-ct);

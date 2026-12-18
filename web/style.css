@@ -313,4 +313,21 @@ svg.ch{display:block;background:none;height:250px;width:100%}
  #app.home #dock .actn{display:flex}
  #app.home.n5 #dock .act .c{width:19px;height:19px}
  .row.dt{outline:2px solid #3E8BFF}
+ /* الحاسبة: الأزرار بالنصف الأيمن والباقي بالأيسر */
+ #page{scrollbar-width:none}#page::-webkit-scrollbar{display:none}
+ .cl{max-width:none;margin:0;padding:10px 12px;display:grid;direction:rtl;grid-template-columns:1fr 1fr;column-gap:14px;align-content:start}
+ .cl>*{grid-column:2}
+ .cl .pad3{grid-column:1;grid-row:1/span 4;margin-top:8px;gap:6px;align-self:start}
+ .cin{height:52px;font-size:calc(26px*var(--fs))}
+ .sel2{height:110px}.sl{height:52px}.sl span{font-size:calc(17px*var(--fs))}.swp{top:33px}
+ .rp{height:52px}.rp.n1{font-size:calc(28px*var(--fs))}.rp.n2{font-size:calc(18px*var(--fs))}
+ .pad3 button{height:54px;font-size:calc(22px*var(--fs))}
+ /* سجل الأسعار: المخطط بالنصف الأيسر والسجل بالنصف الأيمن */
+ .hp{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);height:100%}
+ .hp .htop{grid-column:1;grid-row:1;margin:8px 10px 0}
+ .hp #hBody{display:contents}
+ .hp #chart{grid-column:1;grid-row:2;height:auto;min-height:0;margin:8px 0 8px}
+ svg.ch{height:100%}
+ .hp #hList{grid-column:2;grid-row:1/3;overflow-y:auto;min-height:0;scrollbar-width:none;padding:8px 0 12px}
+ .hp #hList::-webkit-scrollbar{display:none}
 }
