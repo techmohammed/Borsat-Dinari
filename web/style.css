@@ -296,12 +296,12 @@ svg.ch{display:block;background:none;height:250px;width:100%}
  .list .empty,.list .hd{grid-column:1/-1}
  .ltop{position:sticky;top:4px;z-index:5;display:flex;gap:7px;direction:ltr;margin:4px 10px;box-shadow:0 -4px 0 var(--bg),0 4px 0 var(--bg);background:var(--bg)}
  .ltop .strip{position:static;box-shadow:none;margin:0;flex:1.15;min-width:0}
- .ltop .vl{flex:1;min-width:0;display:flex;gap:7px}
+ .ltop .vl{flex:1;min-width:0;display:flex;gap:7px;margin:0;padding:0}
  #app.home{display:grid;direction:rtl;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
  #app.home #hdr{grid-column:1/-1;grid-row:1}
  #app.home #ibar{grid-column:1/-1;grid-row:2}
  #app.home #page{grid-column:2;grid-row:3}
- #app.home #dock{grid-column:1;grid-row:3;padding:8px 0 8px 14px;display:flex!important;flex-direction:column;min-height:0}
+ #app.home #dock{grid-column:1;grid-row:3;padding:8px max(14px,env(safe-area-inset-right)) 8px 4px;display:flex!important;flex-direction:column;min-height:0}
  #app.home #nav{grid-column:1/-1;grid-row:4}
  #app.home #dock .nw{display:none}
  #app.home #dock .acts{flex:1;flex-direction:column;gap:5px;margin:0;min-height:0}
