@@ -103,6 +103,8 @@ function nav(){
 }
 /* ---------- update strip ---------- */
 function stampOf(){if(!LASTR)return '—';var d=new Date(LASTR);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' - '+pad2(d.getHours())+':'+pad2(d.getMinutes())}
+function isLand(){return window.matchMedia&&window.matchMedia('(orientation:landscape) and (max-height:520px)').matches}
+var LAND=isLand();
 function stripHTML(){return '<div class="strip" id="strip"><span class="lb">'+esc(t(TAB_STRIP[route]||'favorites_title'))+'</span><span class="st num">'+lrm(esc(stampOf()))+'</span><span class="sep"></span>'+icon('update_clock',18)+'</div>'}
 function strip(){}
 /* ---------- rows ---------- */
@@ -126,11 +128,12 @@ function dockHTML(){
   +actCard('#2878F0','refresh_history',t('quick_refresh'),stampOf(),'refresh')
   +actCard('#0BA77D','calculator',t('quick_calculator'),t('quick_convert'),'calc')
   +actCard('#E89A20','menu_burger',t('quick_about'),t('app_name'),'about')
-  +actCard('#6653D8','nav_settings',t('nav_settings'),t('app_name'),'settings')+'</div>'}
+  +actCard('#6653D8','nav_settings',t('nav_settings'),t('app_name'),'settings')
+  +(NEWSON?actCard('#D2455C','set_news',t('latest_news'),'','news').replace('class="act"','class="act actn"'):'')+'</div>'}
 function dock(){var d=$('#dock');if(!d)return;if(route==='home'){d.style.display='';d.innerHTML=dockHTML()}else{d.style.display='none';d.innerHTML=''}}
 function homePage(){
  var favs=S.favs.filter(function(i){return IT[i]}).slice(0,favLimit());
- var h=stripHTML()+'<div class="list" id="favlist">'+(favs.length?favs.map(function(i){return rowHTML(IT[i],'fav')}).join(''):'<div class="empty"><b>'+esc(t('favorites_empty'))+'</b><small>'+esc(t('favorites_hint'))+'</small></div>')+'</div>';
+ var h=(isLand()?'<div class="ltop">'+stripHTML()+'<div class="vis vl">'+visInner()+'</div></div>':stripHTML())+'<div class="list" id="favlist">'+(favs.length?favs.map(function(i){return rowHTML(IT[i],'fav')}).join(''):'<div class="empty"><b>'+esc(t('favorites_empty'))+'</b><small>'+esc(t('favorites_hint'))+'</small></div>')+'</div>';
  return h}
 /* ---------- pages ---------- */
 function mkRow(label,sub,ic,opts){opts=opts||{};
@@ -402,8 +405,8 @@ var EYE='<svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" s
 function visInner(){var v=VT[S.lang]||VT.ar,sp='<span class="sp"></span>';
  return '<div class="vr" title="'+esc(v[0])+'"><b class="num">'+(VS.on===null?'—':grp(VS.on,0))+'</b>'+sp+EYE+sp+'<span class="vd2 g"></span></div>'
  +'<div class="vr" title="'+esc(v[1])+'"><span class="vd2 y"></span>'+sp+PPL+sp+'<b class="num">'+(VS.tot===null?'—':grp(VS.tot,0))+'</b></div>'}
-function visUpdate(){var e=$('#vstats');if(e)e.innerHTML=visInner()}
-function vbar(){var e=$('#vstats');if(!e)return;var show=route==='home';e.style.display=show?'':'none';if(show)e.innerHTML=visInner()}
+function visUpdate(){var e=$('#vstats');if(e)e.innerHTML=visInner();var l=document.querySelector('.vl');if(l)l.innerHTML=visInner()}
+function vbar(){var e=$('#vstats');if(!e)return;var show=route==='home';e.style.display=show?'':'none';if(show)e.innerHTML=visInner();var ap=$('#app');if(ap)ap.classList.toggle('home',show)}
 function visBeat(){if(document.hidden)return;fbp('online/'+VID,'PUT',{'.sv':'timestamp'}).catch(function(){})}
 function visPull(){
  Promise.all([fbp('online','GET'),fbp('stats/total','GET')]).then(function(rs){return Promise.all(rs.map(function(r){if(!r.ok)throw 0;return r.json()}))}).then(function(a){
@@ -556,9 +559,11 @@ document.addEventListener('click',function(e){
 document.addEventListener('pointerdown',function(e){
  var h=e.target.closest('[data-drag]');if(!h)return;
  var row=h.closest('.row'),list=$('#favlist'),rows=[].slice.call(list.querySelectorAll('.row'));
- var from=rows.indexOf(row),rh=row.offsetHeight+4,y0=e.clientY,to=from;S.drag=true;row.classList.add('drag');
+ var from=rows.indexOf(row),rh=row.offsetHeight+4,y0=e.clientY,x0=e.clientX,to=from,grid=getComputedStyle(list).display==='grid';S.drag=true;row.classList.add('drag');
  try{h.setPointerCapture(e.pointerId)}catch(x){}
- var mv=function(ev){var dy=ev.clientY-y0;dy=Math.max(-from*rh,Math.min((rows.length-1-from)*rh,dy));row.style.transform='translateY('+dy+'px)';
+ var mv=function(ev){var dy=ev.clientY-y0;if(!grid)dy=Math.max(-from*rh,Math.min((rows.length-1-from)*rh,dy));row.style.transform='translateY('+dy+'px)';
+  if(grid){var dx=ev.clientX-x0;row.style.transform='translate('+dx+'px,'+(ev.clientY-y0)+'px)';
+   rows.forEach(function(r,i){if(r===row)return;var b=r.getBoundingClientRect(),hit=ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom;r.classList.toggle('dt',hit);if(hit)to=i});return}
   to=Math.max(0,Math.min(rows.length-1,Math.round(from+dy/rh)));
   rows.forEach(function(r,i){if(r===row)return;var s=0;if(from<to&&i>from&&i<=to)s=-rh;else if(from>to&&i<from&&i>=to)s=rh;r.style.transform=s?'translateY('+s+'px)':'';r.style.transition='transform .12s'})};
  var up=function(){h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);
@@ -569,7 +574,7 @@ document.addEventListener('pointerdown',function(e){
 /* ---------- keep bottom bars glued to the real screen bottom ---------- */
 function fitApp(){var a=$('#app'),vv=window.visualViewport;if(!a||!vv)return;a.style.bottom='';var r=a.getBoundingClientRect(),want=vv.height+vv.offsetTop,gap=want-r.bottom;if(gap>2)a.style.bottom=(-gap)+'px'}
 if(window.visualViewport){visualViewport.addEventListener('resize',fitApp);visualViewport.addEventListener('scroll',fitApp)}
-window.addEventListener('resize',fitApp);window.addEventListener('orientationchange',function(){setTimeout(fitApp,300)});window.addEventListener('pageshow',fitApp);
+window.addEventListener('resize',fitApp);window.addEventListener('resize',function(){var n=isLand();if(n!==LAND){LAND=n;render(true)}});window.addEventListener('orientationchange',function(){setTimeout(fitApp,300)});window.addEventListener('pageshow',fitApp);
 /* ---------- boot ---------- */
 var r0=parseHash();if(!valid(r0))r0=lsGet('route','home');if(!valid(r0))r0='home';
 route=r0;history.replaceState(null,'','#/'+route);lsSet('route',route);

@@ -25,6 +25,7 @@ import androidx.core.widget.TextViewCompat
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -246,8 +247,10 @@ class MainActivity : ScaledActivity() {
         // حتى لا تتقطع حركة العنوان أثناء إعادة رسم الصفحة عدة مرات بالتحديث.
         if (tabChanged) setupBottomNavigation()
         scrollTarget = null
-        binding.visitorDock.visibility = if (tab == TAB_HOME) View.VISIBLE else View.GONE
-        if (tab == TAB_HOME) rebuildHomeDock()
+        // بالوضع الأفقي ما اكو مكان للمنطقة السفلية: الأزرار والعدادات تنبني داخل صفحة الرئيسية نفسها.
+        val dockOnBottom = tab == TAB_HOME && !isLandscape
+        binding.visitorDock.visibility = if (dockOnBottom) View.VISIBLE else View.GONE
+        if (dockOnBottom) rebuildHomeDock()
         updatePulses()
         val newTitle = titleFor(tab)
         if (binding.tvAppTitle.text.toString() != newTitle) binding.tvAppTitle.text = newTitle
@@ -328,24 +331,96 @@ class MainActivity : ScaledActivity() {
     }
 
     private fun buildHomePage(): View {
+        if (isLandscape) return buildLandscapeHome()
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         root.addView(buildUpdateStrip(getString(R.string.favorites_title), dp(14)))
-        // المفضلة حتى 10 دائماً. القائمة نفسها هي اللي تسكرول (RecyclerView بوزن 1 مثل الأسواق)؛
-        // وضعها داخل ScrollView كان يعرض بس عدد الصفوف اللي تكفي الشاشة (5 مع الأخبار و8 بدونها).
+        addFavoritesTo(root, dp(14))
+        return root
+    }
+
+    /** المفضلة حتى 10 دائماً. القائمة نفسها هي اللي تسكرول (RecyclerView بوزن 1 مثل الأسواق). */
+    private fun addFavoritesTo(root: LinearLayout, sideMargin: Int) {
         val favoriteKeys = FavoriteCityStore.getAll(this)
         val allItems = latestCurrencies + latestExchanges + latestCrypto + latestMetals
         val favoriteItems = favoriteKeys.mapNotNull { key -> allItems.find { (it.cityKey ?: it.name) == key } }
         if (favoriteItems.isEmpty()) {
             scrollTarget = null
             root.addView(emptyCard(getString(R.string.favorites_empty), getString(R.string.favorites_hint)).apply {
-                layoutParams = LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT).apply { setMargins(dp(14), dp(8), dp(14), 0) }
+                layoutParams = LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT).apply { setMargins(sideMargin, dp(8), sideMargin, 0) }
             })
         } else {
             val list = buildFavoritesList(favoriteItems, favoriteKeys)
             scrollTarget = list
             root.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
         }
+    }
+
+    /**
+     * الرئيسية بالوضع الأفقي (حسب الرسمة): أزرار عمودية يمين، فوقها شريط (التاريخ + المتواجدين + الإجمالي)،
+     * وتحته المفضلة بعمودين تسكرول.
+     */
+    private fun buildLandscapeHome(): View {
+        visitorPulses.forEach { it.cancel() }
+        visitorPulses.clear()
+        val root = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = View.LAYOUT_DIRECTION_RTL }
+        root.addView(buildSideActions(), LinearLayout.LayoutParams(dp(76), -1).apply {
+            topMargin = dp(8); bottomMargin = dp(8); marginStart = dp(14)
+        })
+        val main = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_LTR }
+        val top = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+            setPadding(dp(10), 0, dp(10), 0)
+        }
+        val strip = buildUpdateStrip(getString(R.string.favorites_title))
+        strip.layoutParams = LinearLayout.LayoutParams(0, dp(32), 1.15f).apply { topMargin = dp(6); bottomMargin = dp(6); marginEnd = dp(7) }
+        top.addView(strip)
+        top.addView(buildVisitorBars(), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        main.addView(top, LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT))
+        addFavoritesTo(main, dp(10))
+        root.addView(main, LinearLayout.LayoutParams(0, -1, 1f))
+        updateVisitorViews()
         return root
+    }
+
+    /** نفس الأزرار الأربعة (+ الأخبار إذا مفعلة) لكن بعمود عمودي للوضع الأفقي. */
+    private fun buildSideActions(): View {
+        val col = vertical()
+        val specs = mutableListOf(
+            Triple(R.string.quick_refresh, R.drawable.ic_refresh_history, 0xFF2878F0.toInt()) to { refreshData(invalidate = true) },
+            Triple(R.string.quick_calculator, R.drawable.ic_calculator, 0xFF0BA77D.toInt()) to { startActivity(Intent(this, CalculatorActivity::class.java)) },
+            Triple(R.string.quick_about, R.drawable.ic_menu_burger, 0xFFE89A20.toInt()) to { openAbout() },
+            Triple(R.string.nav_settings, R.drawable.ic_nav_settings, 0xFF6653D8.toInt()) to { showTab(TAB_SETTINGS) }
+        )
+        if (NewsPreferences.isEnabled(this)) specs.add(1, Triple(R.string.news_page_title, R.drawable.ic_nav_news, 0xFFD2455C.toInt()) to { showTab(TAB_NEWS) })
+        val compact = specs.size > 4
+        specs.forEachIndexed { index, (meta, action) ->
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER
+                background = rounded(0xFF092E5A.toInt(), 0)
+                setPadding(dp(2), dp(2), dp(2), dp(2))
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { action() }
+                layoutParams = LinearLayout.LayoutParams(-1, 0, 1f).apply { if (index < specs.lastIndex) bottomMargin = dp(5) }
+            }
+            card.addView(FrameLayout(this).apply {
+                background = rounded(meta.third, 100)
+                addView(ImageView(this@MainActivity).apply {
+                    setImageResource(meta.second)
+                    imageTintList = android.content.res.ColorStateList.valueOf(Color.WHITE)
+                }, FrameLayout.LayoutParams(dp(if (compact) 11 else 14), dp(if (compact) 11 else 14), Gravity.CENTER))
+            }, LinearLayout.LayoutParams(dp(if (compact) 19 else 24), dp(if (compact) 19 else 24)))
+            card.addView(text(getString(meta.first), 10, Color.WHITE, true).apply {
+                gravity = Gravity.CENTER
+                maxLines = 1
+                setPadding(0, dp(2), 0, 0)
+                fitText(this, 7, 10)
+            }, LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT))
+            col.addView(card)
+        }
+        return col
     }
 
     /** مربع حقيقي: الارتفاع = العرض. */
@@ -361,6 +436,22 @@ class MainActivity : ScaledActivity() {
         TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
             view, minSp, maxSp, 1, android.util.TypedValue.COMPLEX_UNIT_SP
         )
+    }
+
+    private val isLandscape: Boolean
+        get() = resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+
+    /** عمودين بالوضع الأفقي (صف 1 و2 جنب بعض...) وعمود واحد بالعمودي. */
+    private fun listLayoutManager(): RecyclerView.LayoutManager =
+        if (isLandscape) GridLayoutManager(this, 2) else LinearLayoutManager(this)
+
+    private fun applyGridSpacing(list: RecyclerView) {
+        if (!isLandscape) return
+        list.addItemDecoration(object : RecyclerView.ItemDecoration() {
+            override fun getItemOffsets(outRect: android.graphics.Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+                outRect.left = dp(4); outRect.right = dp(4)
+            }
+        })
     }
 
     private fun buildActionCards(): View {
@@ -715,11 +806,12 @@ class MainActivity : ScaledActivity() {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         root.addView(buildUpdateStrip(title, dp(14)))
         val list = RecyclerView(this).apply {
-            layoutManager = LinearLayoutManager(this@MainActivity)
+            layoutManager = listLayoutManager()
             clipToPadding = false
             isVerticalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
-            setPadding(dp(14), 0, dp(14), dp(8))
+            setPadding(dp(10), 0, dp(10), dp(8))
+            applyGridSpacing(this)
         }
         scrollTarget = list
         val adapter = PriceListAdapter(
@@ -748,7 +840,8 @@ class MainActivity : ScaledActivity() {
     /** مفضلة الرئيسية: صفوف قابلة للسحب بالمقبض (3 خطوط) والترتيب يُحفظ ويثبت. */
     private fun buildFavoritesList(items: List<PriceItem>, favoriteKeys: List<String>): View {
         val list = RecyclerView(this).apply {
-            layoutManager = LinearLayoutManager(this@MainActivity)
+            layoutManager = listLayoutManager()
+            applyGridSpacing(this)
             overScrollMode = View.OVER_SCROLL_NEVER
             clipToPadding = false
             clipChildren = false
@@ -770,7 +863,7 @@ class MainActivity : ScaledActivity() {
                 touchHelper.startDrag(holder)
             }
         )
-        touchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0) {
+        touchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(if (isLandscape) ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.START or ItemTouchHelper.END else ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0) {
             override fun onMove(rv: RecyclerView, vh: RecyclerView.ViewHolder, target: RecyclerView.ViewHolder): Boolean {
                 adapter.moveItem(vh.bindingAdapterPosition, target.bindingAdapterPosition)
                 return true
