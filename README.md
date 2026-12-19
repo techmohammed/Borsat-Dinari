@@ -4,6 +4,12 @@
   <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Borsat Dinari" />
 </p>
 
+<p align="center">
+  <a href="https://borsatdinari.github.io/"><img src="docs/btn-webapp-en.png" width="270" alt="Test WebApp" /></a>
+  &nbsp;
+  <a href="https://borsatdinari.github.io/"><img src="docs/btn-webapp-ar.png" width="270" alt="جرّب تطبيق الويب" /></a>
+</p>
+
 <p align="center"><b>Live Iraqi dinar exchange rates, world currencies, crypto, metals and market news — free, ad-free, open source.</b></p>
 
 <p align="center">
@@ -133,7 +139,7 @@ For details about how Borsat Dinari handles information and protects your privac
 - **Version:** 1.1.9
 - **Designed by:** Eng. Mohammed Mokhtar Faiq
 - **Release year:** 2026
-- **Last update:** November 2026
+- **Last update:** January 2027
 
 ## Follow us
 
