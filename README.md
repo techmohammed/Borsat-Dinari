@@ -13,7 +13,7 @@
 <p align="center"><b>Live Iraqi dinar exchange rates, world currencies, crypto, metals and market news — free, ad-free, open source.</b></p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.1.9-blue" />
+  <img alt="version" src="https://img.shields.io/badge/version-1.2.0-blue" />
   <img alt="platform" src="https://img.shields.io/badge/platform-Android-green" />
   <img alt="language" src="https://img.shields.io/badge/Kotlin-100%25-purple" />
   <img alt="license" src="https://img.shields.io/badge/license-open%20source-lightgrey" />
@@ -34,7 +34,8 @@ Borsat Dinari shows the price of the US dollar and other currencies against the 
 - Built-in currency calculator and home-screen widgets (calculator and up to 3 favorites)
 - Haptic feedback across the app
 - Four languages: Arabic (default), English, Türkçe, Kurdî/کوردی — layout stays RTL in every language
-- Light and dark themes
+- Light and dark themes, with 8 app colors
+- Metal prices in metric (gram / metric ton) or international (troy ounce / short ton) units
 - Font size setting (small / medium / large) and up to 10 favorites on the home page
 - Visitor counter (total visitors and online now) pinned above the bottom bar
 - In-app rating: five stars with the average rating of everyone
@@ -43,6 +44,8 @@ Borsat Dinari shows the price of the US dollar and other currencies against the 
 
 ## What's new (latest)
 
+- **8 app colors** in Settings, for the app and the web, in light and dark modes.
+- **Metal units**: switch between metric and international units in Settings.
 - **Font size** setting in Settings: small, medium or large, applied to every page.
 - **News now come from `news.json`** (public repo) instead of the Telegram channel, translated per app language; the web app also has the news card on Home, a news page, and the *Enable news* switch in Settings.
 - **Favorites up to 10** on the home page, whether news is enabled or not.
@@ -52,6 +55,23 @@ Borsat Dinari shows the price of the US dollar and other currencies against the 
 - **WebApp** icon added to *Social Channels* (left of WhatsApp), linking to <https://borsatdinari.github.io/>.
 - Bottom-bar tab underline fixed so the blue line under the selected tab is visible.
 - App guide updated to cover all of the above.
+
+## What's new in 1.2.0
+
+### App color
+- **New "App color" setting** (Settings → App preferences, under App appearance): eight circles — dark blue (the current color), maroon, dark green, dark graphite, teal, dark gold, purple and dark orange. Tapping one changes the whole app: headers, bottom bar, buttons, borders, tinted cards, calculator and widgets, in both light and dark modes. Icons and flags keep their own colors.
+- **Web PWA:** the same eight colors are available in Settings with the same light/dark handling.
+
+### Metal units
+- **New "Metal units" setting** (Settings → App preferences): choose **Metric** (gram and metric ton, the default) or **International** (troy ounce and short ton).
+- International uses the **troy ounce** (31.1034768 g) for gold 24K / 22K / 21K / 18K, silver, platinum and palladium, and the **short ton** (0.90718474 metric ton) for copper, aluminum and nickel.
+- The choice applies to price lists, favorites, price history and charts, the calculator, widgets and PDF export, in both the app and the web PWA.
+
+### Also
+- New artwork in the top banner of the app and the web PWA.
+
+### Release
+- Version **1.2.0** (versionCode 22).
 
 ## What's new in 1.1.9
 
@@ -67,7 +87,7 @@ Borsat Dinari shows the price of the US dollar and other currencies against the 
 - **Halabja governorate added.** Halabja (حلبجة; the Persian-letter spelling حلبچة is accepted too in the channel's posts) appears on the Local page right after Anbar with the Kurdistan flag, and in the calculator and calculator widget lists. It can be favorited like any other city.
 
 ### Release
-- Version **1.1.9** (versionCode 21).
+- Version **1.1.8** (versionCode 20).
 
 ## What's new in 1.1.7
 
@@ -115,7 +135,7 @@ Add a widget from your home screen to see up to 3 favorite markets with automati
 ```
 
 - Package: `com.mohammed.currencyapp` · Application ID: `com.mokhtar.com`
-- Version: **1.1.9** (versionCode 21)
+- Version: **1.2.0** (versionCode 22)
 - Release signing uses APK Signature Scheme v3.
 - Data source: the public Telegram channel [`t.me/s/BorsatDinari`](https://t.me/s/BorsatDinari), scraped on-device.
 
@@ -136,7 +156,7 @@ For details about how Borsat Dinari handles information and protects your privac
 
 ## App info
 
-- **Version:** 1.1.9
+- **Version:** 1.2.0
 - **Designed by:** Eng. Mohammed Mokhtar Faiq
 - **Release year:** 2026
 - **Last update:** January 2027
@@ -167,7 +187,7 @@ For details about how Borsat Dinari handles information and protects your privac
 | Store | Link |
 |---|---|
 | APKPure | [com.mokhtar.com](https://apkpure.com/dp/com.mokhtar.com) |
-| GitHub Release | [Download APK v1.1.9](https://github.com/techmohammed/Borsat-Dinari/releases/download/v1.1.9/Borsat-Dinari-v1.1.9-release.apk) · [Release notes](https://github.com/techmohammed/Borsat-Dinari/releases/tag/v1.1.9) |
+| GitHub Release | [Download APK v1.2.0](https://github.com/techmohammed/Borsat-Dinari/releases/download/v1.2.0/Borsat-Dinari-v1.2.0-release.apk) · [Release notes](https://github.com/techmohammed/Borsat-Dinari/releases/tag/v1.2.0) |
 | F-Droid | Coming soon |
 | Google Play Store | Coming soon |
 | Aptoide | Coming soon |

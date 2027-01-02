@@ -199,6 +199,21 @@ class CalculatorWidgetProvider : AppWidgetProvider() {
         items: List<PriceItem>
     ) {
         val views = RemoteViews(context.packageName, R.layout.widget_calculator)
+        // ألوان "لون التطبيق" للودجت: الخلفية المتدرجة نفس ودجت المفضلة، وفوقها الجسم والأزرار الفاتحة.
+        val pal = AppPalette.light(context)
+        views.setInt(R.id.calculatorWidgetRoot, "setBackgroundResource", AppPalette.widgetPanelRes(context))
+        views.setInt(R.id.calculatorWidgetBody, "setBackgroundResource", AppPalette.widgetFlatRes(context))
+        views.setTextColor(R.id.calculatorWidgetResult, pal.brand)
+        listOf(R.id.calculatorWidgetAmount, R.id.calculatorWidgetSource, R.id.calculatorWidgetExchange).forEach {
+            views.setInt(it, "setBackgroundResource", AppPalette.calcWidgetInputRes(context))
+        }
+        listOf(
+            R.id.calculatorWidgetSourceArrowDown, R.id.calculatorWidgetSourceArrowUp,
+            R.id.calculatorWidgetExchangeArrowDown, R.id.calculatorWidgetExchangeArrowUp
+        ).forEach { views.setInt(it, "setBackgroundResource", AppPalette.calcWidgetArrowRes(context)) }
+        views.setInt(R.id.calculatorWidgetSwap, "setBackgroundResource", AppPalette.calcWidgetSwapRes(context))
+        views.setInt(R.id.calculatorWidgetResult, "setBackgroundResource", AppPalette.calcWidgetResultRes(context))
+        views.setInt(R.id.calculatorWidgetUnit, "setBackgroundResource", AppPalette.calcWidgetResultRes(context))
         views.setImageViewBitmap(
             R.id.calculatorWidgetTitle,
             WidgetText.render(context, context.getString(R.string.app_name), 17f, Color.WHITE)
@@ -242,6 +257,8 @@ class CalculatorWidgetProvider : AppWidgetProvider() {
             WidgetText.render(context, outputUnit(context, destination), 14f, Color.DKGRAY))
 
         keyIds.entries.forEachIndexed { index, (key, viewId) ->
+            views.setInt(viewId, "setBackgroundResource", AppPalette.calcWidgetKeyRes(context))
+            if (key != "delete") views.setTextColor(viewId, pal.brand)
             val intent = Intent(context, CalculatorWidgetProvider::class.java).apply {
                 action = ACTION_KEY
                 putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)

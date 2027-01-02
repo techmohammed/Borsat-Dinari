@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- خصائص ثيم "لون التطبيق": قيمها الافتراضية بالأزرق الغامق، وتتبدل عبر
+         ThemeOverlay.AppPalette.* حسب اختيار المستخدم من الإعدادات. -->
+    <attr name="appBrand" format="color" />
+    <attr name="appHeader" format="color" />
+    <attr name="appAccent" format="color" />
+    <attr name="appBackground" format="color" />
+    <attr name="appPill" format="color" />
+    <attr name="appCurrencyCard" format="color" />
+    <attr name="appCodeChip" format="color" />
+    <attr name="appResultText" format="color" />
+    <attr name="appKeyPressed" format="color" />
+    <attr name="appPickerHighlight" format="color" />
+</resources>

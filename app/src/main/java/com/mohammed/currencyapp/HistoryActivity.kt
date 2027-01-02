@@ -352,7 +352,10 @@ class HistoryActivity : ScaledActivity() {
     private fun loadHistory(fromMillis: Long, toMillis: Long) {
         currentFrom = fromMillis
         currentTo = toMillis
-        val entries = HistoryStore.query(this, itemKey, fromMillis, toMillis)
+        val stored = HistoryStore.query(this, itemKey, fromMillis, toMillis)
+        // سجل المعادن محفوظ بالمتري؛ نحوّله للوحدة المختارة قبل العرض والـPDF.
+        val entries = if (MetalsRepository.isMetalKey(itemKey))
+            stored.map { it.copy(price = MetalUnits.convert(this, itemKey, it.price)) } else stored
         currentEntries = entries
         listAdapter.submit(entries)
         binding.historyChart.setEntries(entries, fromMillis, toMillis)

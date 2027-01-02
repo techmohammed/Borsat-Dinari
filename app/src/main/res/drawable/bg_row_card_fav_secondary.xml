@@ -2,6 +2,6 @@
 <!-- إطار المفضلة الثانية والثالثة، مطابق لإطار المفضل الأول. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="#FFFFFF" />
-    <stroke android:width="2dp" android:color="@color/accentBlue" />
+    <stroke android:width="2dp" android:color="?attr/appAccent" />
     <corners android:radius="22dp" />
 </shape>

@@ -65,7 +65,7 @@
                 android:maxLines="1"
                 android:paddingHorizontal="6dp"
                 android:paddingVertical="1dp"
-                android:textColor="@color/accentBlue"
+                android:textColor="?attr/appAccent"
                 android:textSize="10dp"
                 android:textStyle="bold"
                 tools:text="AU" />

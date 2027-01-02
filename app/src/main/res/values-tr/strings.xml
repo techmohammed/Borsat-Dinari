@@ -187,7 +187,7 @@
     <string name="share_text">Irak\'taki dolar ve döviz fiyatlarını takip etmek için Borsat Dinari\'yi indir\nhttps://t.me/BorsatDinari</string>
     <string name="language_changed_hint">Dil seçin</string>
     <string name="about_updates_title">Son güncellemeler</string>
-    <string name="about_updates_text">•  Genel iyileştirmeler ve küçük hata düzeltmeleri</string>
+    <string name="about_updates_text">•  Uygulama ve web için hem koyu hem açık modda çalışan 8 renk eklendi\n•  Maden birimlerini metrik ve uluslararası arasında değiştirme seçeneği eklendi\n•  Genel iyileştirmeler ve küçük hata düzeltmeleri</string>
     <string name="guide_home_title">Ana sayfa ve favoriler</string>
     <string name="guide_home_text">•  Ana sayfa, seçtiğiniz en fazla 10 favori piyasayı gösterir; varsayılan 8 çeşitli piyasadır.\n•  Sırayı değiştirmek için herhangi bir satırın yanındaki üç çizgili tutamacı sürükleyin.\n•  Sıralama kaydedilir ve siz değiştirene kadar sabit kalır.\n•  Dünya veya Yerel piyasada bir öğenin yanındaki yıldıza dokunarak onu ana sayfaya taşıyın.\n•  Fiyat geçmişini açmak için bir satıra dokunun ve dönemi seçin: bir gün, bir hafta, bir ay, iki ay veya takvimden belirli bir aralık.\n•  Fiyat geçmişini dışa aktarıp herkesle paylaşabilirsiniz.\n•  Fiyatları yenilemek için sayfayı aşağı çekin; sayfalar arasında geçmek için sağa veya sola kaydırın.</string>
     <string name="guide_widget_title">Widget\'lar ve türleri</string>
@@ -267,4 +267,20 @@
     <string name="guide_more_title">Diğer özellikler</string>
     <string name="guide_more_text">•  Yazı boyutu: Ayarlar’dan küçük, orta veya büyük seçin; tüm sayfalara uygulanır.\n•  Favoriler en fazla 10 piyasa tutar.\n•  “Toplam ziyaretçi” ve “Şu an çevrimiçi” çubukları alt çubuğun üstünde sabittir: ilki uygulamayı açan cihaz sayısı, ikincisi şu anda kullanan sayısıdır.\n•  Uygulamayı Ayarlar’dan değerlendirin: bir yıldıza dokunun, herkesin ortalama puanı görünür. Her cihazın tek puanı vardır ve sonra değiştirebilirsiniz.\n•  Web sürümü WebApp: https://borsatdinari.github.io/ tarayıcıda çalışır ve ana ekrana eklenebilir; sosyal kanallarda da bulunur.\n•  Ziyaretçi sayacı ve değerlendirme, adınızla veya verilerinizle ilişkili olmayan rastgele bir cihaz kimliği kullanır.</string>
     <string name="rate_button">Değerlendir</string>
+    <string name="settings_app_color">Uygulama rengi</string>
+    <string name="settings_app_color_sub">Uygulama tema rengini seçin</string>
+    <string name="color_blue">Koyu mavi</string>
+    <string name="color_maroon">Bordo</string>
+    <string name="color_green">Koyu yeşil</string>
+    <string name="color_graphite">Koyu grafit</string>
+    <string name="color_teal">Deniz mavisi yeşil</string>
+    <string name="color_gold">Koyu altın</string>
+    <string name="color_purple">Mor</string>
+    <string name="color_orange">Koyu turuncu</string>
+    <string name="settings_metal_units">Maden birimleri</string>
+    <string name="settings_metal_units_sub">Metrik veya uluslararası</string>
+    <string name="metal_units_metric">Metrik</string>
+    <string name="metal_units_international">Uluslararası</string>
+    <string name="metal_unit_troy_oz">Troy ons</string>
+    <string name="metal_unit_short_ton">Kısa ton</string>
 </resources>

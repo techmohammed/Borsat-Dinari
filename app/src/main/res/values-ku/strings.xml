@@ -187,7 +187,7 @@
     <string name="share_text">ئەپی بۆرسەی دیناری دابگرە بۆ بەدواداچوونی نرخی دۆلار و دراوەکان لە عێراق\nhttps://t.me/BorsatDinari</string>
     <string name="language_changed_hint">زمان هەڵبژێرە</string>
     <string name="about_updates_title">دوایین نوێکارییەکان</string>
-    <string name="about_updates_text">•  باشترکردنی گشتی و چارەسەری هەڵە بچووکەکان</string>
+    <string name="about_updates_text">•  8 ڕەنگ زیادکرا بۆ ئەپ و وێب و لە هەردوو دۆخی تاریک و ڕووناکدا کار دەکەن\n•  هەڵبژاردەیەک زیادکرا بۆ گۆڕینی یەکەکانی کانزا لە نێوان مەتری و جیهانیدا\n•  باشترکردنی گشتی و چارەسەری هەڵە بچووکەکان</string>
     <string name="guide_home_title">پەڕەی سەرەکی و دڵخوازەکان</string>
     <string name="guide_home_text">•  پەڕەی سەرەکی تا ١٠ بۆرسەی دڵخوازی هەڵبژێردراوی تۆ پیشان دەدات؛ بنەڕەت ٨ بۆرسەی جۆراوجۆرە.\n•  دەستەی سێ هێڵەکە لە تەنیشت هەر ڕیزێک ڕابکێشە بۆ گۆڕینی ڕیزبەندی.\n•  ڕیزبەندییەکە پاشەکەوت دەکرێت و وەک خۆی دەمێنێتەوە هەتا بیگۆڕیت.\n•  لە بازاڕی جیهانی یان ناوخۆ ئەستێرەی تەنیشت هەر بۆرسەیەک دابگرە بۆ ئەوەی بچێتە پەڕەی سەرەکی.\n•  لەسەر هەر ڕیزێک دابگرە بۆ کردنەوەی مێژووی نرخ و ماوەکە هەڵبژێرە: ڕۆژێک، هەفتەیەک، مانگێک، دوو مانگ یان ماوەیەکی دیاریکراو لە ساڵنامەوە.\n•  دەتوانیت مێژووی نرخ هەناردە بکەیت و لەگەڵ هەموو کەسێک هاوبەشی بکەیت.\n•  بۆ نوێکردنەوەی نرخەکان بۆ خوارەوە ڕابکێشە، و بۆ گواستنەوە لە نێوان لاپەڕەکان بۆ ڕاست یان چەپ بیخشێنە.</string>
     <string name="guide_widget_title">ویدجێتەکان و جۆرەکانیان</string>
@@ -267,4 +267,20 @@
     <string name="guide_more_title">تایبەتمەندییەکانی تر</string>
     <string name="guide_more_text">•  قەبارەی نووسین: لە ڕێکخستنەکان بچووک، ناوەند یان گەورە هەڵبژێرە و لە هەموو پەڕەکان کاردەکات.\n•  دڵخوازەکان تا ١٠ بۆرسە دەگرن.\n•  دوو لاکێشەی «کۆی سەردانکەران» و «ئێستا لێرەن» جێگیرن لە سەرووی پشتێنەی خوارەوە: یەکەمیان ژمارەی ئامێرەکانە کە ئەپەکەیان کردووەتەوە و دووەمیان ئەوانەی ئێستا بەکاری دەهێنن.\n•  ئەپەکە لە ڕێکخستنەکان هەڵبسەنگێنە: کلیک لە ئەستێرەیەک بکە و تێکڕای هەڵسەنگاندنی هەمووان پیشان دەدرێت. هەر ئامێرێک یەک هەڵسەنگاندنی هەیە و دواتر دەتوانیت بیگۆڕیت.\n•  وەشانی وێب WebApp: https://borsatdinari.github.io/ لە وێبگەڕەکە کاردەکات و دەکرێت بخرێتە شاشەی سەرەکی؛ لە کەناڵەکانی پەیوەندیش هەیە.\n•  ژمارەکەری سەردانکەران و هەڵسەنگاندن ناسنامەیەکی هەڕەمەکی ئامێر بەکاردەهێنن کە بە ناو یان زانیارییەکانتەوە بەستراوە نییە.</string>
     <string name="rate_button">هەڵسەنگاندن</string>
+    <string name="settings_app_color">ڕەنگی ئەپ</string>
+    <string name="settings_app_color_sub">ڕەنگی ناسنامەی ئەپ هەڵبژێرە</string>
+    <string name="color_blue">شینی تاریک</string>
+    <string name="color_maroon">مێرونی</string>
+    <string name="color_green">سەوزی تاریک</string>
+    <string name="color_graphite">خۆڵەمێشی تاریک</string>
+    <string name="color_teal">سەووزی شین</string>
+    <string name="color_gold">زەردی زێڕین</string>
+    <string name="color_purple">مۆر</string>
+    <string name="color_orange">پرتەقاڵی تاریک</string>
+    <string name="settings_metal_units">یەکەکانی کانزاکان</string>
+    <string name="settings_metal_units_sub">مەتری یان جیهانی</string>
+    <string name="metal_units_metric">مەتری</string>
+    <string name="metal_units_international">جیهانی</string>
+    <string name="metal_unit_troy_oz">ئۆنسی ترۆی</string>
+    <string name="metal_unit_short_ton">تەنی کورت</string>
 </resources>

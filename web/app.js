@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var D=window.I18N_APP,IC=window.ICONS,VER='1.1.9';
+var D=window.I18N_APP,IC=window.ICONS,VER='1.2.0';
 var OLDDATA='https://techmohammed.github.io/Borsat-Dinari/data/',LOCALDATA=/\/web\/(index\.html)?$/.test(location.pathname)?'../data/':'data/',BASES=LOCALDATA==='../data/'?[LOCALDATA]:[LOCALDATA,OLDDATA];
 function dfetch(path){var i=0;function next(){var b=BASES[i++];if(!b)return Promise.reject(0);return fetch(b+path,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return next()})}return next()}
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -11,7 +11,9 @@ var LANGS=['ar','en','tr','ku'],RTL={ar:1,ku:1};
 var FS=parseInt(lsGet('fs','1'),10);if(!(FS>=0&&FS<=2))FS=1;
 var FSV=[.9,1,1.1];
 var LASTR=+lsGet('lastr',0)||0;
-var S={lang:lsGet('lang','ar'),theme:lsGet('theme','light'),favs:null,data:{cur:null,cry:null,met:null},loading:false,drag:false,prev:{},nav:0};
+var COLORS=['blue','maroon','green','graphite','teal','gold','purple','orange'],HDRC={blue:'#011B39',maroon:'#2B0810',green:'#082A16',graphite:'#1C232B',teal:'#042A2E',gold:'#3A2900',purple:'#24103D',orange:'#3E1A02'};
+var S={lang:lsGet('lang','ar'),theme:lsGet('theme','light'),color:lsGet('color','blue'),favs:null,data:{cur:null,cry:null,met:null},loading:false,drag:false,prev:{},nav:0};
+if(COLORS.indexOf(S.color)<0)S.color='blue';
 if(LANGS.indexOf(S.lang)<0)S.lang='ar';
 try{S.favs=JSON.parse(lsGet('favs',''))}catch(e){}
 var DEFF=['baghdad','erbil','usd_official','eur','BTC','ETH','gold24','gold22'];
@@ -36,13 +38,15 @@ var WMETA={usd_official:{n:'cur_usd_official',f:'us',c:'USD',u:'100$',r:'iqd',d:
  kwd:{n:'cur_kwd',f:'kw',c:'KWD',u:'100$',r:'KWD',d:2},egp:{n:'cur_egp',f:'eg',c:'EGP',u:'100$',r:'EGP',d:0},toman:{n:'cur_irr',f:'ir',c:'IRR',u:'100$',r:'IRR',d:0}};
 var MSYM={gold24:'AU',gold22:'AU',gold21:'AU',gold18:'AU',silver:'AG',platinum:'PT',palladium:'PD',copper:'CU',aluminum:'AL',nickel:'NI'};
 var MFLAG={gold24:'gold',gold22:'gold',gold21:'gold',gold18:'gold'};
+/* وحدات المعادن: البيانات متري دائماً (غرام / طن متري)، والتحويل للعالمي وقت العرض فقط */
+var OZT=31.1034768,STON=0.90718474,MINTL=lsGet('munits','metric')==='intl';
 var KURD={erbil:1,sulaymaniyah:1,halabja:1,kirkuk:1,duhok:1};
 function items(){
  var o={},c=S.data.cur||{},cr=S.data.cry||{},m=S.data.met||{};
  LOCAL.forEach(function(k){var d=(c.local||{})[k];o[k]={id:k,kind:'local',n:'city_'+(k==='qadisiyah'?'qadisiyyah':k),f:KURD[k]?'kurdistan':'iq',c:'IQD',u:'100$',r:'iqd',d:0,p:d&&d.price,dl:d&&d.delta,tm:d&&d.time}});
  WORLD.forEach(function(k){var w=WMETA[k],d=(c.world||{})[k];o[k]={id:k,kind:'world',n:w.n,f:w.f,c:w.c,u:w.u,r:w.r,d:w.d,p:d&&d.price,dl:d&&d.delta,tm:d&&d.time}});
  CRYPTO.forEach(function(k){var d=(cr.items||{})[k];o[k]={id:k,kind:'crypto',n:'cur_crypto_'+k.toLowerCase(),f:'crypto_'+k.toLowerCase(),c:k,u:'',r:'USD',d:-1,p:d&&d.price,dl:d&&d.delta,tm:d&&d.time}});
- METALS.forEach(function(k){var d=(m.items||{})[k];var un=d&&d.unit==='t'?'metal_unit_ton':'metal_unit_gram';o[k]={id:k,kind:'metal',n:'metal_'+k,f:MFLAG[k]?'metal_gold':'metal_'+k,c:MSYM[k],u:'@'+un,r:'USD',d:2,p:d&&d.price,dl:d&&d.delta,tm:d&&d.time,mu:un}});
+ METALS.forEach(function(k){var d=(m.items||{})[k];var ton=d&&d.unit?d.unit==='t':(k==='copper'||k==='aluminum'||k==='nickel');var mf=MINTL?(ton?STON:OZT):1;var un=ton?(MINTL?'metal_unit_short_ton':'metal_unit_ton'):(MINTL?'metal_unit_troy_oz':'metal_unit_gram');o[k]={id:k,kind:'metal',n:'metal_'+k,f:MFLAG[k]?'metal_gold':'metal_'+k,c:MSYM[k],u:'@'+un,r:'USD',d:2,p:d&&d.price!=null?d.price*mf:d&&d.price,dl:d&&d.delta!=null?d.delta*mf:d&&d.delta,tm:d&&d.time,mu:un,mf:mf}});
  return o;
 }
 var IT={};
@@ -82,8 +86,8 @@ function back(){if(S.nav>0){S.nav--;history.back()}else{var p=route.indexOf('h/'
 window.addEventListener('hashchange',function(){var r=parseHash();if(!valid(r))r='home';if(r===route)return;if(route.indexOf('h/')===0&&r.indexOf('h/')!==0)hinit=false;route=r;lsSet('route',r);render(false,null,true)});
 
 /* ---------- shell ---------- */
-function applyLang(){var d=document.documentElement;d.style.setProperty('--fs',FSV[FS]);d.lang=S.lang;d.dir=RTL[S.lang]?'rtl':'ltr';d.dataset.t=S.theme;
- var m=document.querySelector('meta[name=theme-color]');if(m)m.content=S.theme==='dark'?'#011B39':'#011B39'}
+function applyLang(){var d=document.documentElement;d.style.setProperty('--fs',FSV[FS]);d.lang=S.lang;d.dir=RTL[S.lang]?'rtl':'ltr';d.dataset.t=S.theme;d.dataset.c=S.color;
+ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=HDRC[S.color]||'#011B39'}
 function titleOf(){
  if(route.indexOf('h/')===0){var it=IT[route.slice(2)];return it?t(it.n):t('app_name')}
  if(SUB[route])return t(SUB[route]);return t(TAB_TTL[route]||'app_name')}
@@ -168,7 +172,9 @@ function settingsPage(){
  h+=mkRow(t('settings_language'),t('language_'+S.lang),'globe',{a:'lang',tail:chev()});
  if(langOpen){LANGS.forEach(function(l){h+='<button class="lo" data-lang="'+l+'"><img src="img/'+LF[l]+'.webp" alt=""><span>'+esc(t('language_'+l))+'</span>'+(l===S.lang?icon('set_check',20):'')+'</button>'})}
  h+='<div class="dv"></div>'+mkRow(t('settings_appearance'),t('settings_appearance_sub'),'set_theme',{a:'theme',tail:'<span class="tl"><span class="sw'+(dark?' on':'')+'"></span></span>'});
+ h+='<div class="dv"></div>'+mkRow(t('settings_app_color'),t('settings_app_color_sub'),'set_palette',{nb:1,tail:'<span class="tl csz">'+COLORS.map(function(c){return '<button class="csw '+c+(S.color===c?' on':'')+'" data-color="'+c+'" aria-label="'+esc(t('color_'+c))+'" title="'+esc(t('color_'+c))+'"></button>'}).join('')+'</span>'});
  h+='<div class="dv"></div>'+mkRow(t('settings_font_size'),t('settings_font_size_sub'),'set_font',{nb:1,tail:'<span class="tl fsz">'+[[0,13],[1,17],[2,22]].map(function(q){return '<button data-fs="'+q[0]+'" class="'+(FS===q[0]?'on':'')+'" style="font-size:'+q[1]+'px">A</button>'}).join('')+'</span>'});
+ h+='<div class="dv"></div>'+mkRow(t('settings_metal_units'),t('settings_metal_units_sub'),'set_units',{nb:1,tail:'<span class="tl useg">'+['metric','intl'].map(function(u){return '<button data-mu="'+u+'" class="'+((u==='intl')===MINTL?'on':'')+'">'+esc(t(u==='intl'?'metal_units_international':'metal_units_metric'))+'</button>'}).join('')+'</span>'});
  h+='<div class="dv"></div>'+mkRow(t('settings_news'),t('settings_news_sub'),'set_news',{a:'newsx',tail:'<span class="tl"><span class="sw'+(NEWSON?' on':'')+'"></span></span>'});
  h+='</div><div class="stt">'+esc(t('settings_section_general'))+'</div><div class="scard">';
  h+=mkRow(t('settings_guide'),SUBTXT[S.lang],'set_help',{a:'guide',tail:chev()})+'<div class="dv"></div>';
@@ -237,7 +243,7 @@ function histPage(it){
  return '<div class="hp"><div class="htop"><button class="hcal" id="hCal" aria-label="range">'+icon('update_calendar',22)+'</button><div class="htabs">'+tabs+'</div></div><div id="hBody"><div id="chart"></div><div id="hList"></div></div></div>'}
 function fmtV(it,v){if(it.kind==='crypto')return v>=1?grp(v,2):v.toLocaleString('en-US',{maximumFractionDigits:6});return grp(v,it.d)}
 function histEntries(it,h){
- var all=(h||[]).slice().sort(function(a,b){return a[0]-b[0]});
+ var mf=it.mf||1,all=(h||[]).map(function(p){return mf===1?p:[p[0],p[1]*mf]}).sort(function(a,b){return a[0]-b[0]});
  var out=[];all.forEach(function(p,i){var ms=p[0]*1000;var prev=i?all[i-1][1]:null;out.push({ms:ms,price:p[1],tr:prev==null||p[1]===prev?0:(p[1]>prev?1:-1)})});
  return out}
 function histRender(it,h,slide){
@@ -534,6 +540,10 @@ document.addEventListener('click',function(e){
  if(rt){RT.pend=+rt.dataset.rate;rateRedraw();return}
  var rb=e.target.closest('[data-rsend]');
  if(rb){rateSend(RT.pend||RT.mine||3);return}
+ var cl=e.target.closest('[data-color]');
+ if(cl){if(S.color!==cl.dataset.color){S.color=cl.dataset.color;lsSet('color',S.color);render(true)}return}
+ var mu=e.target.closest('[data-mu]');
+ if(mu){MINTL=mu.dataset.mu==='intl';lsSet('munits',mu.dataset.mu);IT=items();render(true);return}
  var fz=e.target.closest('[data-fs]');
  if(fz){FS=+fz.dataset.fs;lsSet('fs',FS);render(true);return}
  var lo=e.target.closest('[data-lang]');

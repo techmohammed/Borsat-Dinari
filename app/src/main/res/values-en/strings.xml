@@ -187,7 +187,7 @@
     <string name="share_text">Get Borsat Dinari to follow dollar and currency prices in Iraq\nhttps://t.me/BorsatDinari</string>
     <string name="language_changed_hint">Choose a language</string>
     <string name="about_updates_title">Latest updates</string>
-    <string name="about_updates_text">•  General improvements and minor bug fixes</string>
+    <string name="about_updates_text">•  Added 8 colors to the app and web, working in both dark and light modes\n•  Added an option to switch metal units between metric and international\n•  General improvements and minor bug fixes</string>
     <string name="guide_home_title">Home page and favorites</string>
     <string name="guide_home_text">•  Home shows up to 10 favorite markets of your choice; the default is 8 varied markets.\n•  Drag the three-line handle next to any row to change the order.\n•  The order is saved and stays until you change it.\n•  From the Global or Local market, tap the star next to any item to bring it to Home.\n•  Tap any row to open its price history and choose the period: a day, a week, a month, two months or a custom range from the calendar.\n•  You can export the price history and share it with anyone.\n•  Pull down on any page to refresh the prices, and swipe right or left to move between pages.</string>
     <string name="guide_widget_title">Widgets and their types</string>
@@ -267,4 +267,20 @@
     <string name="guide_more_title">More features</string>
     <string name="guide_more_text">•  Font size: choose small, medium or large in Settings; it applies to every page.\n•  Favorites hold up to 10 markets.\n•  The “Total visitors” and “Online now” bars stay fixed above the bottom bar: the first is the number of devices that opened the app, the second is how many are using it right now.\n•  Rate the app from Settings: tap a star and the average rating of everyone is shown. Each device has one rating and you can change it later.\n•  Web version WebApp: https://borsatdinari.github.io/ runs in the browser and can be added to the home screen; it is also in the social channels.\n•  The visitor counter and rating use a random device ID that is not linked to your name or your data.</string>
     <string name="rate_button">Rate</string>
+    <string name="settings_app_color">App color</string>
+    <string name="settings_app_color_sub">Choose the app theme color</string>
+    <string name="color_blue">Dark blue</string>
+    <string name="color_maroon">Maroon</string>
+    <string name="color_green">Dark green</string>
+    <string name="color_graphite">Dark graphite</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_gold">Dark gold</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_orange">Dark orange</string>
+    <string name="settings_metal_units">Metal units</string>
+    <string name="settings_metal_units_sub">Metric or international</string>
+    <string name="metal_units_metric">Metric</string>
+    <string name="metal_units_international">International</string>
+    <string name="metal_unit_troy_oz">Troy oz</string>
+    <string name="metal_unit_short_ton">Short ton</string>
 </resources>

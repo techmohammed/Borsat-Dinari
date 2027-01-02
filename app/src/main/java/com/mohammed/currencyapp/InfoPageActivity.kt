@@ -46,6 +46,7 @@ class InfoPageActivity : ScaledActivity() {
     private data class Social(val label: String, val icon: Int, val url: String?)
 
     private val corner: Float by lazy { resources.getDimension(R.dimen.corner_radius) }
+    private fun pal(): AppPalette.Colors = AppPalette.of(this)
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
     private fun isRtlLang() = AppLanguage.currentTag().let { it == "ar" || it == "ku" }
     private fun startGravity() = if (isRtlLang()) Gravity.RIGHT else Gravity.LEFT
@@ -64,10 +65,10 @@ class InfoPageActivity : ScaledActivity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(ContextCompat.getColor(this@InfoPageActivity, R.color.background))
+            setBackgroundColor(pal().background)
         }
         val header = FrameLayout(this).apply {
-            setBackgroundColor(ContextCompat.getColor(this@InfoPageActivity, R.color.headerBlue))
+            setBackgroundColor(pal().header)
             layoutDirection = View.LAYOUT_DIRECTION_LTR
             elevation = 0f
         }
@@ -106,7 +107,7 @@ class InfoPageActivity : ScaledActivity() {
         applySystemBarsInsets(header, scroll)
 
         if (page == PAGE_SOCIAL) {
-            root.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xFF050B33.toInt(), 0xFF0B2A8C.toInt()))
+            root.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(pal().socialStart, pal().socialEnd))
         }
         when (page) {
             PAGE_TERMS -> buildTerms(content)
@@ -142,7 +143,7 @@ class InfoPageActivity : ScaledActivity() {
     private fun section(content: LinearLayout, titleRes: Int, textRes: Int) {
         val c = card()
         c.addView(body(getString(titleRes), bold = true, size = 16).apply {
-            setTextColor(ContextCompat.getColor(this@InfoPageActivity, R.color.accentBlue))
+            setTextColor(pal().accent)
         })
         c.addView(body(getString(textRes)).apply { setPadding(0, dp(6), 0, 0) })
         content.addView(c)
@@ -184,7 +185,7 @@ class InfoPageActivity : ScaledActivity() {
             textSize = 14f
             gravity = Gravity.CENTER_VERTICAL or Gravity.LEFT
             textDirection = View.TEXT_DIRECTION_LTR
-            setTextColor(ContextCompat.getColor(this@InfoPageActivity, R.color.accentBlue))
+            setTextColor(pal().accent)
             typeface = AppFonts.bold(this@InfoPageActivity)
             background = inputBackground()
             setPadding(dp(12), 0, dp(12), 0)
@@ -198,7 +199,7 @@ class InfoPageActivity : ScaledActivity() {
         )
         var selectedType = types[0]
         val group = ChipGroup(this).apply { isSingleSelection = true; isSelectionRequired = true }
-        val blue = ContextCompat.getColor(this, R.color.brandBlue)
+        val blue = pal().brand
         val surface = ContextCompat.getColor(this, R.color.cardWhite)
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
         types.forEachIndexed { index, res ->

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "لون التطبيق" — النسخة الليلية لكل لون. -->
+    <style name="ThemeOverlay.AppPalette.Blue" parent="">
+        <item name="appBrand">#003078</item>
+        <item name="appHeader">#011B39</item>
+        <item name="appAccent">#7FA8F0</item>
+        <item name="appBackground">#121212</item>
+        <item name="appPill">#22304A</item>
+        <item name="appCurrencyCard">#202F43</item>
+        <item name="appCodeChip">#337FA8F0</item>
+        <item name="appResultText">#FFFFFF</item>
+        <item name="appKeyPressed">#4E83C2</item>
+        <item name="appPickerHighlight">#337FA8F0</item>
+    </style>
+    <style name="ThemeOverlay.AppPalette.Maroon" parent="">
+        <item name="appBrand">#6B1220</item>
+        <item name="appHeader">#2B0810</item>
+        <item name="appAccent">#F0A0AC</item>
+        <item name="appBackground">#141112</item>
+        <item name="appPill">#3A2026</item>
+        <item name="appCurrencyCard">#332327</item>
+        <item name="appCodeChip">#33F0A0AC</item>
+        <item name="appResultText">#FFFFFF</item>
+        <item name="appKeyPressed">#B85A6B</item>
+        <item name="appPickerHighlight">#33F0A0AC</item>
+    </style>
+    <style name="ThemeOverlay.AppPalette.Green" parent="">
+        <item name="appBrand">#14532D</item>
+        <item name="appHeader">#082A16</item>
+        <item name="appAccent">#8ED8A8</item>
+        <item name="appBackground">#101512</item>
+        <item name="appPill">#1E3A2A</item>
+        <item name="appCurrencyCard">#1F3328</item>
+        <item name="appCodeChip">#338ED8A8</item>
+        <item name="appResultText">#FFFFFF</item>
+        <item name="appKeyPressed">#4E9A6D</item>
+        <item name="appPickerHighlight">#338ED8A8</item>
+    </style>
+    <style name="ThemeOverlay.AppPalette.Graphite" parent="">
+        <item name="appBrand">#37424F</item>
+        <item name="appHeader">#1C232B</item>
+        <item name="appAccent">#B9C4D0</item>
+        <item name="appBackground">#121416</item>
+        <item name="appPill">#2E353D</item>
+        <item name="appCurrencyCard">#2A3037</item>
+        <item name="appCodeChip">#33B9C4D0</item>
+        <item name="appResultText">#FFFFFF</item>
+        <item name="appKeyPressed">#7B8A9A</item>
+        <item name="appPickerHighlight">#33B9C4D0</item>
+    </style>
+    <style name="ThemeOverlay.AppPalette.Teal" parent="">
+        <item name="appBrand">#0B4F55</item>
+        <item name="appHeader">#042A2E</item>
+        <item name="appAccent">#86D3D9</item>
+        <item name="appBackground">#0F1414</item>
+        <item name="appPill">#1B3A3C</item>
+        <item name="appCurrencyCard">#1D3234</item>
+        <item name="appCodeChip">#3386D3D9</item>
+        <item name="appResultText">#FFFFFF</item>
+        <item name="appKeyPressed">#4E9499</item>
+        <item name="appPickerHighlight">#3386D3D9</item>
+    </style>
+    <style name="ThemeOverlay.AppPalette.Gold" parent="">
+        <item name="appBrand">#7A5800</item>
+        <item name="appHeader">#3A2900</item>
+        <item name="appAccent">#F0CB6E</item>
+        <item name="appBackground">#14120E</item>
+        <item name="appPill">#3A3220</item>
+        <item name="appCurrencyCard">#332D1F</item>
+        <item name="appCodeChip">#33F0CB6E</item>
+        <item name="appResultText">#FFFFFF</item>
+        <item name="appKeyPressed">#D4AE55</item>
+        <item name="appPickerHighlight">#33F0CB6E</item>
+    </style>
+    <style name="ThemeOverlay.AppPalette.Purple" parent="">
+        <item name="appBrand">#4A247A</item>
+        <item name="appHeader">#24103D</item>
+        <item name="appAccent">#C9A5F2</item>
+        <item name="appBackground">#131016</item>
+        <item name="appPill">#322545</item>
+        <item name="appCurrencyCard">#2C2238</item>
+        <item name="appCodeChip">#33C9A5F2</item>
+        <item name="appResultText">#FFFFFF</item>
+        <item name="appKeyPressed">#9C7BC8</item>
+        <item name="appPickerHighlight">#33C9A5F2</item>
+    </style>
+    <style name="ThemeOverlay.AppPalette.Orange" parent="">
+        <item name="appBrand">#8A3D05</item>
+        <item name="appHeader">#3E1A02</item>
+        <item name="appAccent">#F6B27A</item>
+        <item name="appBackground">#15110E</item>
+        <item name="appPill">#3D2A1C</item>
+        <item name="appCurrencyCard">#35261B</item>
+        <item name="appCodeChip">#33F6B27A</item>
+        <item name="appResultText">#FFFFFF</item>
+        <item name="appKeyPressed">#DC915C</item>
+        <item name="appPickerHighlight">#33F6B27A</item>
+    </style>
+</resources>

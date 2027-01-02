@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/background">
+    android:background="?attr/appBackground">
 
     <!-- الهيدر: اسم البورصة/المدينة بالوسط، زر الرجوع يسار، زر التقويم يمين -->
     <androidx.appcompat.widget.Toolbar
@@ -14,7 +14,7 @@
             android:layout_width="match_parent"
             android:layout_height="44dp"
             android:layoutDirection="ltr"
-        android:background="@color/headerBlue"
+        android:background="?attr/appHeader"
         android:elevation="0dp"
         app:contentInsetEnd="0dp"
         app:contentInsetStart="0dp"

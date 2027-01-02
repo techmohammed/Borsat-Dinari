@@ -99,7 +99,7 @@ class MainActivity : ScaledActivity() {
         // تقليل ارتفاع الشريط السفلي 2 ملم من الأعلى بدون تحريك الأيقونات: نقص الخلفية فقط من فوق.
         val trim = (11.3f * resources.displayMetrics.density).toInt()
         binding.bottomNavigation.background = android.graphics.drawable.InsetDrawable(
-            android.graphics.drawable.ColorDrawable(ContextCompat.getColor(this, R.color.headerBlue)), 0, trim, 0, 0
+            android.graphics.drawable.ColorDrawable(pal().header), 0, trim, 0, 0
         )
         (binding.bottomNavigation.layoutParams as ViewGroup.MarginLayoutParams).topMargin = -trim
         currentTab = savedInstanceState?.getInt("selected_main_tab", TAB_HOME) ?: TAB_HOME
@@ -190,7 +190,7 @@ class MainActivity : ScaledActivity() {
                 tag = "nav_${spec.tab}"
             }
             val iconHolder = FrameLayout(this).apply {
-                background = rounded(if (spec.tab == currentTab) 0xFF1769E0.toInt() else Color.TRANSPARENT, 100)
+                background = rounded(if (spec.tab == currentTab) pal().bright else Color.TRANSPARENT, 100)
                 val holderSize = if (spec.tab == currentTab) 52 else 36
                 // الدائرة المحددة 52dp لكن تأخذ 36dp من التخطيط، وإلا ينزاح الخط الأزرق خارج الشريط (76dp) ويختفي.
                 layoutParams = LinearLayout.LayoutParams(dp(holderSize), dp(holderSize)).apply {
@@ -201,12 +201,12 @@ class MainActivity : ScaledActivity() {
             }
             val icon = ImageView(this).apply {
                 setImageResource(spec.icon)
-                imageTintList = android.content.res.ColorStateList.valueOf(if (spec.tab == currentTab) Color.WHITE else 0xFFBCCBE2.toInt())
+                imageTintList = android.content.res.ColorStateList.valueOf(if (spec.tab == currentTab) Color.WHITE else pal().navInactive)
                 layoutParams = FrameLayout.LayoutParams(dp(if (spec.tab == currentTab) 27 else 22), dp(if (spec.tab == currentTab) 27 else 22), Gravity.CENTER)
                 contentDescription = getString(spec.label)
             }
             iconHolder.addView(icon)
-            val label = text(getString(spec.label), 10, if (spec.tab == currentTab) Color.WHITE else 0xFFBCCBE2.toInt(), true).apply {
+            val label = text(getString(spec.label), 10, if (spec.tab == currentTab) Color.WHITE else pal().navInactive, true).apply {
                 gravity = Gravity.CENTER
                 maxLines = 1
                 layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(22))
@@ -215,7 +215,7 @@ class MainActivity : ScaledActivity() {
             item.addView(iconHolder)
             item.addView(label)
             val underline = View(this).apply {
-                background = rounded(if (spec.tab == currentTab) 0xFF3E8BFF.toInt() else Color.TRANSPARENT, 30)
+                background = rounded(if (spec.tab == currentTab) pal().underline else Color.TRANSPARENT, 30)
                 layoutParams = LinearLayout.LayoutParams(dp(if (spec.tab == currentTab) 36 else 12), dp(3)).apply {
                     gravity = Gravity.CENTER
                     topMargin = dp(1)
@@ -398,7 +398,7 @@ class MainActivity : ScaledActivity() {
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                background = rounded(0xFF092E5A.toInt(), 0)
+                background = rounded(pal().darkCard, 0)
                 setPadding(dp(2), dp(2), dp(2), dp(2))
                 isClickable = true
                 isFocusable = true
@@ -471,7 +471,7 @@ class MainActivity : ScaledActivity() {
             val card = SquareLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                background = rounded(0xFF092E5A.toInt(), 0)
+                background = rounded(pal().darkCard, 0)
                 setPadding(dp(3), dp(4), dp(3), dp(4))
                 isClickable = true
                 isFocusable = true
@@ -505,7 +505,7 @@ class MainActivity : ScaledActivity() {
                 R.string.quick_about -> getString(R.string.app_name)
                 else -> getString(R.string.app_name)
             }
-            card.addView(text(subtitle, 8, 0xFFB9CBE4.toInt(), false).apply {
+            card.addView(text(subtitle, 8, pal().onDarkMuted, false).apply {
                 gravity = Gravity.CENTER
                 maxLines = 1
                 layoutParams = LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT)
@@ -533,7 +533,7 @@ class MainActivity : ScaledActivity() {
                 includeFontPadding = false
                 gravity = Gravity.CENTER
                 setTextColor(if (selected) Color.WHITE else textSecondary())
-                background = if (selected) rounded(0xFF1769E0.toInt(), 100) else null
+                background = if (selected) rounded(pal().bright, 100) else null
                 isClickable = true
                 isFocusable = true
                 setOnClickListener {
@@ -544,6 +544,35 @@ class MainActivity : ScaledActivity() {
                 }
             }
             box.addView(letter, LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginStart = dp(2) })
+        }
+        return box
+    }
+
+    /** متري (غرام / طن متري) أو عالمي (أونصة تروي / طن قصير). */
+    private fun metalUnitsSelector(): View {
+        val current = MetalUnits.isInternational(this)
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        listOf(false to R.string.metal_units_metric, true to R.string.metal_units_international).forEach { (intl, labelRes) ->
+            val selected = intl == current
+            val chip = text(getString(labelRes), 12, if (selected) Color.WHITE else textSecondary(), true).apply {
+                gravity = Gravity.CENTER
+                setPadding(dp(10), 0, dp(10), 0)
+                background = if (selected) rounded(pal().bright, 100) else null
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    if (intl != MetalUnits.isInternational(this@MainActivity)) {
+                        MetalUnits.setInternational(this@MainActivity, intl)
+                        FavoriteWidgetProvider.renderFromCache(this@MainActivity)
+                        CalculatorWidgetProvider.refreshFromSharedCache(this@MainActivity)
+                        recreate()
+                    }
+                }
+            }
+            box.addView(chip, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(32)).apply { marginStart = dp(2) })
         }
         return box
     }
@@ -597,7 +626,7 @@ class MainActivity : ScaledActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             layoutDirection = View.LAYOUT_DIRECTION_LTR
-            background = rounded(ContextCompat.getColor(this@MainActivity, R.color.headerBlue), 0)
+            background = rounded(pal().header, 0)
         }
         fun divider(): View = View(this).apply { setBackgroundColor(0x66FFFFFF) }
         fun addDivider(parent: LinearLayout) = parent.addView(divider(), LinearLayout.LayoutParams(dp(1), dp(16)).apply { marginStart = dp(8); marginEnd = dp(8) })
@@ -614,7 +643,7 @@ class MainActivity : ScaledActivity() {
                 override fun onViewDetachedFromWindow(v: View) { pulse.cancel() }
             })
         }
-        fun number(): TextView = text("—", 13, 0xFFE5EEFC.toInt(), true).apply { textDirection = View.TEXT_DIRECTION_LTR }
+        fun number(): TextView = text("—", 13, pal().onDarkText, true).apply { textDirection = View.TEXT_DIRECTION_LTR }
 
         val onlineBox = box()
         visitorOnlineText = number()
@@ -640,7 +669,7 @@ class MainActivity : ScaledActivity() {
 
     private fun buildNewsPreview(): View {
         val card = vertical().apply {
-            background = rounded(0xFF082F60.toInt(), 0)
+            background = rounded(pal().newsCard, 0)
             setPadding(dp(12), dp(9), dp(12), dp(8))
             layoutParams = LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6) }
         }
@@ -652,7 +681,7 @@ class MainActivity : ScaledActivity() {
         }, LinearLayout.LayoutParams(dp(24), dp(24)).apply { marginEnd = dp(8) })
         titleGroup.addView(text(getString(R.string.latest_news), 17, Color.WHITE, true))
         header.addView(titleGroup, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        header.addView(text(getString(R.string.view_all) + "  ›", 12, 0xFF87B8FF.toInt(), true).apply {
+        header.addView(text(getString(R.string.view_all) + "  ›", 12, pal().link, true).apply {
             gravity = Gravity.RIGHT or Gravity.CENTER_VERTICAL
             isClickable = true
             setOnClickListener { showTab(TAB_NEWS) }
@@ -661,7 +690,7 @@ class MainActivity : ScaledActivity() {
         card.addView(separator().apply { (layoutParams as LinearLayout.LayoutParams).topMargin = dp(8) })
         val latest = notices.take(2)
         if (latest.isEmpty()) {
-            card.addView(text(getString(R.string.news_empty), 13, 0xFFB9CBE4.toInt(), false).apply { setPadding(0, dp(14), 0, dp(12)) })
+            card.addView(text(getString(R.string.news_empty), 13, pal().onDarkMuted, false).apply { setPadding(0, dp(14), 0, dp(12)) })
         } else {
             latest.forEachIndexed { index, notice ->
                 if (index > 0) card.addView(separator())
@@ -679,14 +708,14 @@ class MainActivity : ScaledActivity() {
         if (notices.isEmpty()) content.addView(emptyCard(getString(R.string.news_empty), getString(R.string.news_fallback_title)))
         else notices.sortedByDescending { it.publishedAtMillis }.forEach { notice ->
             val card = vertical().apply {
-                background = rounded(0xFF082F60.toInt(), 0)
+                background = rounded(pal().newsCard, 0)
                 setPadding(dp(10), dp(8), dp(10), dp(8))
                 layoutParams = LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) }
                 isClickable = true
             }
             val (row, body) = buildNewsRow(notice, compact = false, onDark = true)
             card.addView(row)
-            val openLink = text(getString(R.string.news_open_channel), 12, 0xFF3684F5.toInt(), true).apply {
+            val openLink = text(getString(R.string.news_open_channel), 12, pal().link2, true).apply {
                 gravity = if (AppLanguage.currentTag() in listOf("ar", "ku", "ckb")) Gravity.RIGHT else Gravity.LEFT
                 setPadding(0, dp(4), 0, dp(2))
                 visibility = if (notice.postUrl.isNotBlank() && notice.id in expandedNews) View.VISIBLE else View.GONE
@@ -743,7 +772,7 @@ class MainActivity : ScaledActivity() {
         }
         texts.addView(body)
         texts.addView(View(this), LinearLayout.LayoutParams(1, 0, 1f))
-        texts.addView(text(formatNoticeDate(notice.publishedAtMillis), 10, if (onDark) 0xFFB9CBE4.toInt() else textSecondary(), false).apply {
+        texts.addView(text(formatNoticeDate(notice.publishedAtMillis), 10, if (onDark) pal().onDarkMuted else textSecondary(), false).apply {
             gravity = textSide; setPadding(0, dp(2), 0, 0)
         })
         row.addView(texts)
@@ -756,7 +785,7 @@ class MainActivity : ScaledActivity() {
 
     @Suppress("UNUSED_PARAMETER")
     private fun newsImage(url: String?, compact: Boolean, dots: Int = 0): FrameLayout {
-        val frame = FrameLayout(this).apply { background = rounded(0xFF315D8A.toInt(), 12); clipToOutline = true }
+        val frame = FrameLayout(this).apply { background = rounded(pal().imageFrame, 12); clipToOutline = true }
         // بدون نقاط بنهاية الخبر: أيقونة التطبيق كصورة افتراضية.
         val fallback = ImageView(this).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
@@ -896,8 +925,8 @@ class MainActivity : ScaledActivity() {
             textDirection = if (rtl) View.TEXT_DIRECTION_RTL else View.TEXT_DIRECTION_LTR
             setPadding(dp(14), 0, dp(14), dp(18))
         }
-        val blue = 0xFF1769E0.toInt()
-        val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName ?: "1.1.9" }.getOrDefault("1.1.9")
+        val blue = pal().bright
+        val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName ?: "1.2.0" }.getOrDefault("1.2.0")
 
         // ── تفضيلات التطبيق ──
         content.addView(settingsSectionTitle(getString(R.string.settings_section_prefs)))
@@ -951,20 +980,26 @@ class MainActivity : ScaledActivity() {
             isChecked = night
             val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
             thumbTintList = android.content.res.ColorStateList(states, intArrayOf(blue, 0xFFBDBDBD.toInt()))
-            trackTintList = android.content.res.ColorStateList(states, intArrayOf(0x661769E0, 0x44808080))
+            trackTintList = android.content.res.ColorStateList(states, intArrayOf(AppPalette.alpha(blue, 0x66), 0x44808080))
         }
         val themeRow = settingsRow(R.drawable.ic_set_theme, getString(R.string.settings_appearance), getString(R.string.settings_appearance_sub), trailing = themeSwitch)
         themeSwitch.setOnCheckedChangeListener { _, _ -> ThemePreferences.toggle(this) }
         themeRow.setOnClickListener { themeSwitch.toggle() }
         prefs.addView(themeRow)
         prefs.addView(settingsDivider())
+        // لون التطبيق: 4 دوائر تحت صف "مظهر التطبيق" — الضغط يغيّر هوية كل الواجهة فوراً.
+        prefs.addView(settingsRow(R.drawable.ic_set_palette, getString(R.string.settings_app_color), getString(R.string.settings_app_color_sub), trailing = null))
+        prefs.addView(appColorSelectorRow())
+        prefs.addView(settingsDivider())
         prefs.addView(settingsRow(R.drawable.ic_set_font, getString(R.string.settings_font_size), getString(R.string.settings_font_size_sub), trailing = fontSizeSelector()))
+        prefs.addView(settingsDivider())
+        prefs.addView(settingsRow(R.drawable.ic_set_units, getString(R.string.settings_metal_units), getString(R.string.settings_metal_units_sub), trailing = metalUnitsSelector()))
         prefs.addView(settingsDivider())
         val newsSwitch = androidx.appcompat.widget.SwitchCompat(this).apply {
             isChecked = NewsPreferences.isEnabled(this@MainActivity)
             val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
             thumbTintList = android.content.res.ColorStateList(states, intArrayOf(blue, 0xFFBDBDBD.toInt()))
-            trackTintList = android.content.res.ColorStateList(states, intArrayOf(0x661769E0, 0x44808080))
+            trackTintList = android.content.res.ColorStateList(states, intArrayOf(AppPalette.alpha(blue, 0x66), 0x44808080))
         }
         val newsRow = settingsRow(R.drawable.ic_nav_news, getString(R.string.settings_news), getString(R.string.settings_news_sub), trailing = newsSwitch)
         newsSwitch.setOnCheckedChangeListener { _, checked ->
@@ -1083,7 +1118,7 @@ class MainActivity : ScaledActivity() {
         rateMsgText = text("", 13, textPrimary(), false).apply { gravity = Gravity.CENTER; setPadding(0, dp(6), 0, dp(10)) }
         val button = text(getString(R.string.rate_button), 15, Color.WHITE, true).apply {
             gravity = Gravity.CENTER
-            background = rounded(0xFF1769E0.toInt(), 12)
+            background = rounded(pal().bright, 12)
             isClickable = true
             setOnClickListener { submitRate(ratePending) }
         }
@@ -1132,6 +1167,63 @@ class MainActivity : ScaledActivity() {
         }
     }
 
+    /** دوائر اختيار "لون التطبيق" الثمانية تحت صف الإعداد (صفين، 4 بكل صف). */
+    private fun appColorSelectorRow(): View {
+        val pal = pal()
+        val current = ThemePreferences.color(this)
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
+        val items = listOf(
+            Triple(ThemePreferences.COLOR_BLUE, AppPalette.swatch(ThemePreferences.COLOR_BLUE), R.string.color_blue),
+            Triple(ThemePreferences.COLOR_MAROON, AppPalette.swatch(ThemePreferences.COLOR_MAROON), R.string.color_maroon),
+            Triple(ThemePreferences.COLOR_GREEN, AppPalette.swatch(ThemePreferences.COLOR_GREEN), R.string.color_green),
+            Triple(ThemePreferences.COLOR_GRAPHITE, AppPalette.swatch(ThemePreferences.COLOR_GRAPHITE), R.string.color_graphite),
+            Triple(ThemePreferences.COLOR_TEAL, AppPalette.swatch(ThemePreferences.COLOR_TEAL), R.string.color_teal),
+            Triple(ThemePreferences.COLOR_GOLD, AppPalette.swatch(ThemePreferences.COLOR_GOLD), R.string.color_gold),
+            Triple(ThemePreferences.COLOR_PURPLE, AppPalette.swatch(ThemePreferences.COLOR_PURPLE), R.string.color_purple),
+            Triple(ThemePreferences.COLOR_ORANGE, AppPalette.swatch(ThemePreferences.COLOR_ORANGE), R.string.color_orange)
+        )
+        items.chunked(4).forEachIndexed { index, chunk ->
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                layoutDirection = View.LAYOUT_DIRECTION_LTR
+                setPaddingRelative(dp(62), 0, dp(14), dp(if (index == 0) 10 else 12))
+            }
+            chunk.forEach { (id, swatch, labelRes) ->
+                val selected = id == current
+                val circle = FrameLayout(this).apply {
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        setColor(swatch)
+                        setStroke(dp(if (selected) 2 else 1), if (selected) pal.accent else 0x55808080)
+                    }
+                    contentDescription = getString(labelRes)
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener {
+                        if (ThemePreferences.color(this@MainActivity) != id) {
+                            ThemePreferences.setColor(this@MainActivity, id)
+                            recreate()
+                        }
+                    }
+                }
+                if (selected) {
+                    circle.addView(ImageView(this).apply {
+                        setImageResource(R.drawable.ic_set_check)
+                        imageTintList = android.content.res.ColorStateList.valueOf(Color.WHITE)
+                    }, FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER))
+                }
+                row.addView(circle, LinearLayout.LayoutParams(dp(30), dp(30)).apply { marginEnd = dp(10) })
+            }
+            box.addView(row)
+        }
+        return box
+    }
+
+    private fun pal(): AppPalette.Colors = AppPalette.of(this)
+
     private fun settingsSectionTitle(label: String): View = text(label, 15, textPrimary(), true).apply {
         gravity = Gravity.START
         setPadding(dp(4), dp(8), dp(4), dp(6))
@@ -1172,7 +1264,7 @@ class MainActivity : ScaledActivity() {
                 setOnClickListener { onClick() }
             }
         }
-        val circle = FrameLayout(this).apply { background = rounded(0xFF1769E0.toInt(), 100) }
+        val circle = FrameLayout(this).apply { background = rounded(pal().bright, 100) }
         circle.addView(ImageView(this).apply {
             setImageResource(iconRes)
         }, FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
@@ -1261,7 +1353,7 @@ class MainActivity : ScaledActivity() {
             orientation = LinearLayout.HORIZONTAL
             layoutDirection = View.LAYOUT_DIRECTION_LTR
             gravity = Gravity.CENTER_VERTICAL
-            background = rounded(ContextCompat.getColor(this@MainActivity, R.color.headerBlue), 0)
+            background = rounded(pal().header, 0)
             setPadding(dp(12), 0, dp(10), 0)
             layoutParams = LinearLayout.LayoutParams(-1, dp(32)).apply {
                 topMargin = dp(4); bottomMargin = dp(4); marginStart = horizontalMargin; marginEnd = horizontalMargin
@@ -1273,7 +1365,7 @@ class MainActivity : ScaledActivity() {
             ellipsize = android.text.TextUtils.TruncateAt.END
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         val stamp = lastUpdateTime?.let { UpdateTimeFormat.stamp(it) } ?: getString(R.string.last_update_none)
-        strip.addView(text(stamp, 11, 0xFFE5EEFC.toInt(), true).apply {
+        strip.addView(text(stamp, 11, pal().onDarkText, true).apply {
             gravity = Gravity.RIGHT or Gravity.CENTER_VERTICAL
             maxLines = 1
         })
@@ -1294,7 +1386,7 @@ class MainActivity : ScaledActivity() {
     }
 
     private fun separator(): View = View(this).apply {
-        setBackgroundColor(0x333F8DC9)
+        setBackgroundColor(0x33FFFFFF)
         layoutParams = LinearLayout.LayoutParams(-1, dp(1)).apply { topMargin = dp(3); bottomMargin = dp(3) }
     }
 

@@ -187,7 +187,7 @@
     <string name="share_text">حمّل تطبيق بورصة ديناري لمتابعة أسعار الدولار والعملات في العراق\nhttps://t.me/BorsatDinari</string>
     <string name="language_changed_hint">اختر اللغة</string>
     <string name="about_updates_title">آخر التحديثات</string>
-    <string name="about_updates_text">•  تحسينات عامة ومعالجة ثغرات بسيطة</string>
+    <string name="about_updates_text">•  تم إضافة 8 ألوان للتطبيق والويب وتعمل في الوضعين الداكن والفاتح\n•  إضافة خيار للتبديل بين وحدات المعادن المتري والعالمي\n•  تحسينات عامة ومعالجة ثغرات بسيطة</string>
     <string name="guide_home_title">الصفحة الرئيسية والمفضلة</string>
     <string name="guide_home_text">•  الصفحة الرئيسية تعرض حتى 10 بورصات مفضلة من اختيارك، والافتراضي 8 بورصات متنوعة.\n•  اسحب مقبض الخطوط الثلاثة بجانب أي صف لتغيير الترتيب.\n•  الترتيب يحفظ ويبقى مثبتاً حتى تغيره.\n•  من السوق العالمي أو المحلي اضغط النجمة بجانب أي بورصة لترفعها إلى الصفحة الرئيسية.\n•  اضغط على أي صف لفتح سجل الاسعار واختيار الفترة بين يوم او اسبوع او شهر او شهرين او فترة محددة من التقويم.\n•  امكانية تصدير سجل الاسعار ومشاركته مع الجميع.\n•  اسحب للأسفل في أي صفحة لتحديث الأسعار، واسحب يمين أو يسار للتنقل بين الصفحات.</string>
     <string name="guide_widget_title">الويدجتات وأنواعها</string>
@@ -267,4 +267,20 @@
     <string name="guide_more_title">ميزات أخرى</string>
     <string name="guide_more_text">•  حجم الخط: من الإعدادات اختر صغير أو متوسط أو كبير ويطبق على كل صفحات التطبيق.\n•  المفضلة تتسع حتى 10 بورصات.\n•  مستطيلا «إجمالي الزوار» و«المتواجدون الآن» ثابتان فوق الشريط السفلي: الأول عدد الأجهزة التي فتحت التطبيق والثاني عدد من يستخدمه الآن.\n•  قيّم التطبيق من الإعدادات: اضغط على نجمة لتقييمك ويظهر متوسط تقييم الجميع. لكل جهاز تقييم واحد ويمكنك تغييره لاحقاً.\n•  نسخة الويب WebApp: https://borsatdinari.github.io/ تعمل من المتصفح وتضاف للشاشة الرئيسية، وتجدها أيضاً في قنوات التواصل.\n•  عدّاد الزوار والتقييم يستخدمان معرّفاً عشوائياً للجهاز لا يرتبط باسمك ولا ببياناتك.</string>
     <string name="rate_button">تقييم</string>
+    <string name="settings_app_color">لون التطبيق</string>
+    <string name="settings_app_color_sub">اختر لون هوية التطبيق</string>
+    <string name="color_blue">أزرق غامق</string>
+    <string name="color_maroon">ماروني</string>
+    <string name="color_green">أخضر غامق</string>
+    <string name="color_graphite">رصاصي غامق</string>
+    <string name="color_teal">أخضر مزرق</string>
+    <string name="color_gold">ذهبي غامق</string>
+    <string name="color_purple">بنفسجي</string>
+    <string name="color_orange">برتقالي غامق</string>
+    <string name="settings_metal_units">وحدات المعادن</string>
+    <string name="settings_metal_units_sub">متري أو عالمي</string>
+    <string name="metal_units_metric">متري</string>
+    <string name="metal_units_international">عالمي</string>
+    <string name="metal_unit_troy_oz">أونصة تروي</string>
+    <string name="metal_unit_short_ton">طن قصير</string>
 </resources>

@@ -3,14 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="?attr/appBackground"
     android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@color/headerBlue"
+        android:background="?attr/appHeader"
         android:layoutDirection="ltr"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:contentInsetEnd="0dp"
@@ -200,7 +200,7 @@
                     android:fontFamily="@font/cairo_bold"
                     android:gravity="center"
                     android:text="—"
-                    android:textColor="@color/calculatorResultText"
+                    android:textColor="?attr/appResultText"
                     android:textSize="34sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -220,7 +220,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
                     android:gravity="center"
-                    android:textColor="@color/calculatorResultText"
+                    android:textColor="?attr/appResultText"
                     android:textSize="22sp" />
             </LinearLayout>
 

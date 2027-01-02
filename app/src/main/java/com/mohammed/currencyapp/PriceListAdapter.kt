@@ -187,15 +187,13 @@ class PriceListAdapter(
             // الظل الخفيف تحت الصف حتى يبرز.
             val rowBackground = (ContextCompat.getDrawable(context, R.drawable.bg_row_card)?.mutate()
                 as? android.graphics.drawable.GradientDrawable)
+            val flatRowColor = AppPalette.of(context).currencyCard
             rowBackground?.setColor(
-                ContextCompat.getColor(
-                    context,
-                    when (item.trend) {
-                        Trend.UP -> R.color.rowUpBg
-                        Trend.DOWN -> R.color.rowDownBg
-                        Trend.FLAT -> R.color.currencyCard
-                    }
-                )
+                when (item.trend) {
+                    Trend.UP -> ContextCompat.getColor(context, R.color.rowUpBg)
+                    Trend.DOWN -> ContextCompat.getColor(context, R.color.rowDownBg)
+                    Trend.FLAT -> flatRowColor
+                }
             )
             itemView.background = rowBackground
             itemView.elevation = 3f * context.resources.displayMetrics.density

@@ -1,8 +1,19 @@
 <resources>
     <style name="Theme.CurrencyApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/cardWhite</item>
-        <item name="android:windowBackground">@color/background</item>
-        <item name="android:statusBarColor">@color/headerBlue</item>
+        <item name="android:windowBackground">?attr/appBackground</item>
+        <item name="android:statusBarColor">?attr/appHeader</item>
         <item name="android:windowLightStatusBar">false</item>
+        <!-- قيم ليلية افتراضية لخصائص "لون التطبيق" (الأزرق الغامق) قبل الـThemeOverlay -->
+        <item name="appBrand">#003078</item>
+        <item name="appHeader">#011B39</item>
+        <item name="appAccent">#7FA8F0</item>
+        <item name="appBackground">#121212</item>
+        <item name="appPill">#22304A</item>
+        <item name="appCurrencyCard">#202F43</item>
+        <item name="appCodeChip">#337FA8F0</item>
+        <item name="appResultText">#FFFFFF</item>
+        <item name="appKeyPressed">#4E83C2</item>
+        <item name="appPickerHighlight">#337FA8F0</item>
     </style>
 </resources>

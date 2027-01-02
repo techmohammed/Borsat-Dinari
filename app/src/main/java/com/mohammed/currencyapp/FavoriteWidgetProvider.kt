@@ -110,7 +110,7 @@ class FavoriteWidgetProvider : AppWidgetProvider() {
                 when (item?.trend) {
                     Trend.UP -> R.drawable.bg_widget_card_up
                     Trend.DOWN -> R.drawable.bg_widget_card_down
-                    else -> R.drawable.bg_widget_card_flat
+                    else -> AppPalette.widgetFlatRes(context)
                 }
             )
 
@@ -155,7 +155,7 @@ class FavoriteWidgetProvider : AppWidgetProvider() {
             views.setTextViewText(ids.updateTime, "")
             views.setViewVisibility(ids.updateTime, View.GONE)
             views.setViewVisibility(ids.deltaRow, View.INVISIBLE)
-            views.setInt(ids.card, "setBackgroundResource", R.drawable.bg_widget_card_flat)
+            views.setInt(ids.card, "setBackgroundResource", AppPalette.widgetFlatRes(context))
         }
 
         private fun refreshPending(context: Context, target: Class<*>, requestCode: Int): PendingIntent =
@@ -169,6 +169,7 @@ class FavoriteWidgetProvider : AppWidgetProvider() {
             context: Context, keys: List<String>, items: List<PriceItem?>
         ): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_favorite_price)
+            views.setInt(R.id.widgetRoot, "setBackgroundResource", AppPalette.widgetPanelRes(context))
 
             // نرسم العنوان كصورة حتى نحافظ على خط Cairo داخل RemoteViews، لكن
             // النص نفسه يأتي من لغة التطبيق الحالية بدل صورة عربية ثابتة.
@@ -206,6 +207,7 @@ class FavoriteWidgetProvider : AppWidgetProvider() {
             context: Context, keys: List<String>, items: List<PriceItem?>
         ): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_favorite_small)
+            views.setInt(R.id.widgetRoot, "setBackgroundResource", AppPalette.widgetPanelRes(context))
             views.setImageViewBitmap(
                 R.id.smallTitle,
                 WidgetText.render(context, context.getString(R.string.app_name), 18f, Color.WHITE)

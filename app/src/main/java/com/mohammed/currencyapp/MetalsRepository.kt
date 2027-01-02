@@ -13,19 +13,19 @@ import java.util.concurrent.Executors
  * (أو آخر رقم بالسطر). سطور الأونصة تُهمل.
  */
 object MetalsRepository {
-    private data class Metal(val id: String, val nameRes: Int, val icon: String, val perTon: Boolean)
+    private data class Metal(val id: String, val nameRes: Int, val icon: String)
 
     private val metals = listOf(
-        Metal("GOLD24", R.string.metal_gold24, "gold", false),
-        Metal("GOLD22", R.string.metal_gold22, "gold", false),
-        Metal("GOLD21", R.string.metal_gold21, "gold", false),
-        Metal("GOLD18", R.string.metal_gold18, "gold", false),
-        Metal("SILVER", R.string.metal_silver, "silver", false),
-        Metal("PLATINUM", R.string.metal_platinum, "platinum", false),
-        Metal("PALLADIUM", R.string.metal_palladium, "palladium", false),
-        Metal("COPPER", R.string.metal_copper, "copper", true),
-        Metal("ALUMINUM", R.string.metal_aluminum, "aluminum", true),
-        Metal("NICKEL", R.string.metal_nickel, "nickel", true)
+        Metal("GOLD24", R.string.metal_gold24, "gold"),
+        Metal("GOLD22", R.string.metal_gold22, "gold"),
+        Metal("GOLD21", R.string.metal_gold21, "gold"),
+        Metal("GOLD18", R.string.metal_gold18, "gold"),
+        Metal("SILVER", R.string.metal_silver, "silver"),
+        Metal("PLATINUM", R.string.metal_platinum, "platinum"),
+        Metal("PALLADIUM", R.string.metal_palladium, "palladium"),
+        Metal("COPPER", R.string.metal_copper, "copper"),
+        Metal("ALUMINUM", R.string.metal_aluminum, "aluminum"),
+        Metal("NICKEL", R.string.metal_nickel, "nickel")
     )
 
     fun isMetalKey(key: String) = key.startsWith("METAL_")
@@ -163,8 +163,8 @@ object MetalsRepository {
 
     private fun prefs(context: Context) = context.getSharedPreferences("metals_cache", Context.MODE_PRIVATE)
     private fun priceText(raw: String) = "$ $raw"
-    private fun unitOf(context: Context, m: Metal) =
-        context.getString(if (m.perTon) R.string.metal_unit_ton else R.string.metal_unit_gram)
+    private fun displayPrice(context: Context, key: String, raw: String) =
+        MetalUnits.convert(context, key, priceText(raw))
 
     private fun buildItem(context: Context, m: Metal, current: Parsed?, publishedAt: Long?): PriceItem? {
         val key = "METAL_${m.id}"
@@ -195,7 +195,7 @@ object MetalsRepository {
         val stale = last == null || now - last > STALE_MS
         p.edit().putString("${key}_trend", trend.name).apply()
         return PriceItem(
-            context.getString(m.nameRes), "metal_${m.icon}", priceText(rawNow), unitOf(context, m),
+            context.getString(m.nameRes), "metal_${m.icon}", displayPrice(context, key, rawNow), MetalUnits.unitLabel(context, key),
             if (stale) Trend.FLAT else trend, key, HistoryStore.latestTimestamp(context, key) ?: last
         )
     }
@@ -208,7 +208,7 @@ object MetalsRepository {
         val trend = p.getString("${key}_trend", null)?.let { runCatching { Trend.valueOf(it) }.getOrNull() } ?: Trend.UP
         val stale = last == null || System.currentTimeMillis() - last > STALE_MS
         return PriceItem(
-            context.getString(m.nameRes), "metal_${m.icon}", priceText(raw), unitOf(context, m),
+            context.getString(m.nameRes), "metal_${m.icon}", displayPrice(context, key, raw), MetalUnits.unitLabel(context, key),
             if (stale) Trend.FLAT else trend, key, HistoryStore.latestTimestamp(context, key) ?: last
         )
     }
@@ -218,7 +218,7 @@ object MetalsRepository {
 
     fun deltaText(context: Context, key: String): String? {
         val d = prefs(context).getString("${key}_delta", null)?.toDoubleOrNull() ?: return null
-        val a = kotlin.math.abs(d)
+        val a = kotlin.math.abs(d) * MetalUnits.factor(context, key)
         if (a < 1e-9) return null
         return String.format(Locale.US, "%,.2f", a)
     }

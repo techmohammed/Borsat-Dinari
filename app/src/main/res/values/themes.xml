@@ -1,16 +1,27 @@
 <resources>
     <style name="Theme.CurrencyApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/cardWhite</item>
-        <item name="android:windowBackground">@color/background</item>
-        <item name="android:statusBarColor">@color/headerBlue</item>
+        <item name="android:windowBackground">?attr/appBackground</item>
+        <item name="android:statusBarColor">?attr/appHeader</item>
         <item name="android:windowLightStatusBar">false</item>
+        <!-- قيم افتراضية لخصائص "لون التطبيق" (الأزرق الغامق) قبل تطبيق الـThemeOverlay -->
+        <item name="appBrand">#003078</item>
+        <item name="appHeader">#011B39</item>
+        <item name="appAccent">#003078</item>
+        <item name="appBackground">#F5F5F5</item>
+        <item name="appPill">#E4ECF8</item>
+        <item name="appCurrencyCard">#F1F7FD</item>
+        <item name="appCodeChip">#223684F5</item>
+        <item name="appResultText">#003078</item>
+        <item name="appKeyPressed">#4E83C2</item>
+        <item name="appPickerHighlight">#33003078</item>
     </style>
 
     <style name="Theme.CurrencyApp.WidgetPicker" parent="Theme.MaterialComponents.DayNight.Dialog.Alert">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:colorAccent">@color/brandBlue</item>
+        <item name="android:colorAccent">?attr/appBrand</item>
     </style>
 
     <style name="AboutFeatureLine">
@@ -40,11 +51,11 @@
          لو المستخدم غيّر لغة الهاتف لغير العربي — نفس الفكرة المستخدمة
          بلايوتات الهيستوري (activity_history.xml, item_history_row.xml). -->
     <style name="ThemeOverlay.App.DatePicker" parent="ThemeOverlay.MaterialComponents.MaterialCalendar">
-        <item name="colorPrimary">@color/brandBlue</item>
+        <item name="colorPrimary">?attr/appBrand</item>
         <item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorSurface">@color/cardWhite</item>
         <item name="colorOnSurface">@color/textPrimary</item>
-        <item name="colorControlHighlight">@color/pickerHighlight</item>
+        <item name="colorControlHighlight">?attr/appPickerHighlight</item>
         <item name="materialCalendarHeaderTitle">@style/App.DatePicker.HeaderTitle</item>
         <item name="shapeAppearanceMediumComponent">@style/App.DatePicker.ShapeAppearance</item>
         <item name="shapeAppearanceLargeComponent">@style/App.DatePicker.ShapeAppearance</item>
@@ -83,7 +94,7 @@
         <item name="android:fontFamily">@font/cairo_bold</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/accentBlue</item>
+        <item name="android:textColor">?attr/appAccent</item>
     </style>
 
     <style name="App.DatePicker.NegativeButton" parent="Widget.MaterialComponents.Button.TextButton">

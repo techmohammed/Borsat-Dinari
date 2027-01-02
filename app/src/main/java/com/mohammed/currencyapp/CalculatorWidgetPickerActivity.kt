@@ -14,6 +14,8 @@ import android.view.ViewGroup
 
 class CalculatorWidgetPickerActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_CurrencyApp_WidgetPicker)
+        runCatching { theme.applyStyle(AppPalette.overlayRes(this), true) }
         super.onCreate(savedInstanceState)
         val widgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1)
         if (widgetId < 0) { finish(); return }

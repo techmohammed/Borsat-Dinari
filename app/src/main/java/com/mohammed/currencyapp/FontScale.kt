@@ -2,6 +2,8 @@ package com.mohammed.currencyapp
 
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
+import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 
 /**
@@ -36,9 +38,31 @@ object FontScale {
     }
 }
 
-/** أساس كل الشاشات: يفرض حجم الخط المختار من الإعدادات. */
+/**
+ * أساس كل الشاشات: يفرض حجم الخط المختار من الإعدادات، ويطبّق لون التطبيق
+ * المختار (ThemeOverlay) على ثيم الشاشة قبل ما تنبني أي واجهة.
+ */
 open class ScaledActivity : AppCompatActivity() {
+    private var paletteApplied = false
+
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(FontScale.wrap(newBase))
+    }
+
+    override fun getTheme(): Resources.Theme {
+        val theme = super.getTheme()
+        if (!paletteApplied) {
+            paletteApplied = true
+            runCatching { theme.applyStyle(AppPalette.overlayRes(this), true) }
+        }
+        return theme
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // شريط الحالة بلون الهيدر المختار (قبل أندرويد 15؛ بعده يمتد الهيدر نفسه).
+        // لا يوجد بديل لها قبل أندرويد 15، وبعده النظام يتجاهلها؛ لذلك نسكت تحذير الإهمال.
+        @Suppress("DEPRECATION")
+        runCatching { window.statusBarColor = AppPalette.of(this).header }
     }
 }
